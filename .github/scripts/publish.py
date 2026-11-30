@@ -315,7 +315,7 @@ def publish_about(issue):
     images = Images(post_dir)
     cover = images.all_in(f.get("표지 사진", ""))
     art = {"slug": slug, "path": rel, "order": 100 + issue["number"],
-           "kind": f.get("종류", "").strip() or "소개글",
+           "kind": f.get("종류", "").strip() or "기고문",
            "tab": f.get("탭 이름", "").strip() or title[:10],
            "title": title, "summary": f.get("한 줄 요약", "").strip() or title,
            "date": issue["created_at"][:10], "cover": cover[0] if cover else None,

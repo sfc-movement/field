@@ -455,6 +455,14 @@ def guide():
 ABOUT = sorted((load(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(ROOT, "_data/about/*.json"))),
                key=lambda x: (x.get("order", 999), x["date"], x.get("issue", 0)))
 
+# 메뉴(분류): 종류(kind) 값으로 나눈다. 옛 값 '자료'→선언문, '소개글'→기고문
+CATS = [("선언문", "manifesto", "영역운동 선언문"), ("기고문", "essays", "기고문"), ("강의안", "lectures", "영역운동 강의안")]
+def cat_of(a):
+    k = a.get("kind", "")
+    return "선언문" if k in ("선언문", "자료") else "강의안" if k == "강의안" else "기고문"
+def cat_info(c):
+    return next(x for x in CATS if x[0] == c)
+
 DECK_JS = """<script>
 {
   const bar = document.querySelector('.deck-progress span');
@@ -469,39 +477,49 @@ DECK_JS = """<script>
 """
 
 
-def about_band(cur_slug, pre):
-    tabs = [f'<a href="{pre}about/"' + (' aria-current="page"' if cur_slug is None else '') + '>전체</a>']
-    for a in ABOUT:
-        tabs.append(f'<a href="{pre}{a["path"]}"' + (' aria-current="page"' if a["slug"] == cur_slug else '') + f'>{esc(a.get("tab") or a["title"])}</a>')
-    compact = " compact" if cur_slug else ""
+def about_band(cur_slug, pre, cur_cat=None):
+    """cur_slug: 글 페이지일 때 글 slug / cur_cat: 메뉴 페이지일 때 분류 이름"""
+    if cur_slug and not cur_cat:
+        cur_cat = cat_of(next(a for a in ABOUT if a["slug"] == cur_slug))
+    tabs = [f'<a href="{pre}about/"' + (' aria-current="page"' if not cur_slug and not cur_cat else '') + '>전체</a>']
+    for c, path, label in CATS:
+        tabs.append(f'<a href="{pre}about/{path}/"' + (' aria-current="page"' if c == cur_cat else '') + f'>{label}</a>')
+    compact = " compact" if (cur_slug or cur_cat) else ""
     return f"""  <header class="hero deck-band{compact}">
 {SHAPES}
     <div class="hero-inner">
       <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a></nav>
       <img class="deck-mark" src="{pre}assets/img/field-logo.png" alt="" aria-hidden="true" width="414" height="420">
       <p class="kicker">Student For Christ</p>
-      {'<p class="deck-title">영역운동이란?</p>' if cur_slug else '<h1>영역운동이란?</h1>'}
-      <p class="lead">영역운동을 소개하는 글과 강의안을 모았어요</p>
+      {'<p class="deck-title">영역운동이란?</p>' if (cur_slug or cur_cat) else '<h1>영역운동이란?</h1>'}
+      <p class="lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>
       <nav class="deck-tabs" aria-label="글 목록">{''.join(tabs)}</nav>
     </div>
   </header>"""
 
 
-def about_index():
-    pre = "../"
-    o = [head("영역운동이란? · SFC 영역운동", "영역운동을 소개하는 글과 강의안", pre + "assets/")]
-    o.append(about_band(None, pre))
+def about_index(cat=None):
+    """cat=None 이면 전체, 아니면 그 분류만 카드로 보여 준다."""
+    pre = "../" if cat is None else "../../"
+    label = "영역운동이란?" if cat is None else cat_info(cat)[2]
+    items = [a for a in ABOUT if cat is None or cat_of(a) == cat]
+    o = [head(f"{label} · SFC 영역운동", "영역운동 선언문과 기고문, 강의안", pre + "assets/")]
+    o.append(about_band(None, pre, cat))
     o.append('  <main class="deck-list">')
-    if not ABOUT:
-        o.append('    <div class="empty"><b>첫 글을 준비하고 있어요</b></div>')
-    for i, a in enumerate(ABOUT, 1):
+    if cat:
+        o.append(f'    <h1 class="deck-list-title">{esc(label)}</h1>')
+    if not items:
+        o.append(f'    <div class="empty"><b>아직 올라온 {esc(label if cat else "글")}이 없어요</b><span>곧 채워질 거예요.</span></div>')
+    for i, a in enumerate(items, 1):
         n = sum(1 for c in a.get("cards", []))
+        by = a.get("author_label") or a.get("sign") or ""
         o.append(f"""    <a class="dtile reveal" href="{pre}{a['path']}">
       <span class="dtile-no">{i:02d}</span>
       <span class="dtile-body">
-        <span class="dtile-meta"><span class="chip">{esc(a.get('kind', '소개글'))}</span><span>카드 {n}장</span></span>
+        <span class="dtile-meta"><span class="chip">{esc(cat_info(cat_of(a))[2])}</span><span>카드 {n}장</span></span>
         <span class="dtile-title">{esc(a['title'])}</span>
         <span class="dtile-sum">{esc(a['summary'])}</span>
+        {f'<span class="dtile-by">{esc(by)}</span>' if by else ''}
       </span>
       <span class="dtile-go" aria-hidden="true">→</span>
     </a>""")
@@ -520,7 +538,7 @@ def about_page(i):
         if c.get("chapter") and c["chapter"] not in chapters:
             chapters.append(c["chapter"])
     chips = "".join(f"<li>{esc(ch)}</li>" for ch in chapters)
-    meta = esc(a.get("kind", "소개글")) + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
+    meta = esc(cat_info(cat_of(a))[2]) + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
     o.append(f"""  <div class="deck-progress" aria-hidden="true"><span></span></div>
   <main class="deck">
     <header class="dcover reveal">
@@ -582,6 +600,8 @@ def main():
     write("index.html", hub())
     write("guide/index.html", guide())
     write("about/index.html", about_index())
+    for c, path, _ in CATS:
+        write(f"about/{path}/index.html", about_index(c))
     for i, a in enumerate(ABOUT):
         write(a["path"] + "index.html", about_page(i))
     for a in AREAS:
