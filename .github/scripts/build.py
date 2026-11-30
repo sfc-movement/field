@@ -61,6 +61,87 @@ def ig_link(handle, cls="ig-link"):
     return f'<a class="{cls}" href="{IG.format(handle)}" rel="noopener">{IG_ICON}@{esc(handle)}</a>'
 
 
+# ───────────────────────── 상단 메뉴 (대학청년사역부 홈페이지와 같은 방식) ─────────────────────────
+ALL_FIELDS = ["영역일반", "언론", "통일", "농촌", "웹/IT", "바른교회", "자연과학", "공학", "선교",
+              "미디어", "사회변혁", "노동", "구제와봉사", "교육", "의료", "직장", "예술", "환경"]
+
+
+def topnav(root):
+    live = {a["name"]: a for a in AREAS}
+    fields = []
+    for n in ALL_FIELDS:
+        a = live.get(n)
+        lab = n if n.endswith("일반") else n + "영역"
+        if a:
+            fields.append(f'<li><a class="on" href="{root}{a["slug"]}/" style="--c:{a.get("color", "#323c81")}"><i aria-hidden="true"></i>{esc(lab)}</a></li>')
+        else:
+            fields.append(f'<li><a class="soon" href="#" data-soon="{esc(lab)}">{esc(lab)}</a></li>')
+    fields = "".join(fields)
+    res = "".join(f'<li><a href="{root}about/{p}/">{esc(l)}</a></li>' for _, p, l in CATS)
+    burger = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+              'stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>')
+    return f"""<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="{root}"><img src="{root}assets/img/field-logo.png" alt="" width="34" height="34"><span><b>SFC 영역운동</b><small>영역협의체</small></span></a>
+    <nav class="tb-nav" aria-label="주 메뉴">
+      <ul class="tb-gnb">
+        <li data-k="what"><a class="tb-t" href="{root}about/intro-lecture/">영역운동이란?</a></li>
+        <li data-k="res" class="has-sub"><button type="button" class="tb-t" aria-expanded="false">영역운동자료</button>
+          <ul class="tb-sub"><li><a href="{root}about/">전체</a></li>{res}</ul></li>
+        <li data-k="fields" class="has-sub"><button type="button" class="tb-t" aria-expanded="false">영역협의체</button>
+          <div class="tb-sub tb-fields"><a class="tb-home" href="{root}">영역협의체 홈</a><ul>{fields}</ul>
+          <p class="tb-note">진하게 보이는 네 영역은 영역장이 세워진 영역이에요</p></div></li>
+      </ul>
+    </nav>
+    <button type="button" class="tb-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tb-drawer">{burger}</button>
+  </div>
+  <nav class="tb-drawer" id="tb-drawer" aria-label="전체 메뉴">
+    <a class="tb-d-link" href="{root}about/intro-lecture/">영역운동이란?</a>
+    <details><summary>영역운동자료</summary><ul><li><a href="{root}about/">전체</a></li>{res}</ul></details>
+    <details><summary>영역협의체</summary><a class="tb-home" href="{root}">영역협의체 홈</a><ul class="tb-fields-m">{fields}</ul></details>
+  </nav>
+</header>
+"""
+
+
+NAV_JS = """<script>
+{
+  const bar = document.getElementById('topbar'); if (bar) {
+    const items = [...bar.querySelectorAll('.tb-gnb > li')];
+    const path = location.pathname;
+    const cur = /\\/about\\/intro-lecture\\//.test(path) ? 'what' : /\\/about\\//.test(path) ? 'res' :
+                /\\/(guide)\\//.test(path) ? '' : 'fields';
+    items.forEach(li => { if (li.dataset.k === cur) li.classList.add('cur'); });
+    const close = except => items.forEach(li => { if (li !== except) { li.classList.remove('open'); const b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+    items.filter(li => li.classList.contains('has-sub')).forEach(li => {
+      const b = li.querySelector('button'); let t;
+      const open = () => { clearTimeout(t); close(li); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); };
+      if (matchMedia('(hover: hover)').matches) {
+        li.addEventListener('mouseenter', open);
+        li.addEventListener('mouseleave', () => { t = setTimeout(() => { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }, 150); });
+      }
+      b.addEventListener('click', () => li.classList.contains('open') ? close() : open());
+      li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
+    const burger = bar.querySelector('.tb-burger'), drawer = bar.querySelector('.tb-drawer');
+    burger.addEventListener('click', () => { const o = drawer.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); });
+    const ds = [...drawer.querySelectorAll('details')];
+    ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(x => { if (x !== d) x.open = false; }); }));
+    if (cur === 'res' && ds[0]) ds[0].open = true; else if (cur === 'fields' && ds[1]) ds[1].open = true;
+    bar.addEventListener('click', e => {
+      const a = e.target.closest('[data-soon]'); if (!a) return; e.preventDefault();
+      const t = document.querySelector('.toast'); if (!t) return;
+      t.textContent = a.dataset.soon + '은 아직 영역장이 세워지지 않았어요'; t.classList.add('show');
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
+    });
+  }
+}
+</script>
+"""
+
+
 def head(title, desc, a, image=None):
     img = image or "https://sfc-movement.github.io/field/assets/img/field-logo.png"
     return f"""<!DOCTYPE html>
@@ -77,14 +158,19 @@ def head(title, desc, a, image=None):
   <link rel="stylesheet" href="{a}field.css?v={CSS_V}">
 </head>
 <body>
-"""
+{topnav((a[:-len("assets/")] or "./") if a.endswith("assets/") else a + "../")}"""
 
 
 def foot(a):
     return f"""  <footer class="colophon">
     <img src="{a}img/field-logo.png" alt="" aria-hidden="true">
     <p><b>전국학생신앙운동 SFC · 영역협의체</b></p>
-    <p><a href="{IG.format('sfc_yeongyeog')}" rel="noopener">@sfc_yeongyeog</a> · <a href="{a}../guide/">영역장 글쓰기 안내</a></p>
+    <a class="ig-big" href="{IG.format('sfc_yeongyeog')}" rel="noopener">
+      <span class="ig-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg></span>
+      <span class="ig-t"><b>영역운동 인스타그램</b><small>@sfc_yeongyeog</small></span>
+      <span class="ig-go">팔로우</span>
+    </a>
+    <p><a href="{a}../guide/">영역장 글쓰기 안내</a></p>
   </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -106,7 +192,7 @@ def foot(a):
   }});
 }}
 </script>
-</body>
+{NAV_JS}</body>
 </html>
 """
 
@@ -140,7 +226,7 @@ def hub():
         <p class="kicker">Student For Christ</p>
         <h1>영역운동</h1>
         <p class="lead">삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동</p>
-        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="about/">영역운동이란?</a><a class="ghost" href="#declaration">선언문 읽기 ↓</a></div>
+        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="about/intro-lecture/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기 ↓</a></div>
       </div>
       <img class="hero-logo" src="assets/img/field-logo.png" alt="Student For Christ 영역운동 로고" width="414" height="420">
     </div>
@@ -392,12 +478,12 @@ def guide():
       <a class="apply-btn" href="{NEW}1-sketch.yml" rel="noopener">📸 모임 스케치 올리기</a>
       <a class="apply-btn alt" href="{NEW}2-promo.yml" rel="noopener">📣 모임 홍보 올리기</a>
       <a class="apply-btn ghosty" href="{NEW}3-greeting.yml" rel="noopener">✏️ 영역 소개·인사 바꾸기</a>
-      <a class="apply-btn deep" href="{NEW}4-about.yml" rel="noopener">📖 '영역운동이란?' 글 올리기</a>
+      <a class="apply-btn deep" href="{NEW}4-about.yml" rel="noopener">📖 '영역운동자료' 글 올리기</a>
     </div>
     <ul>
       <li><strong>스케치</strong>: 이미 한 모임의 기록. 카드 여러 장으로 된 페이지가 돼요.</li>
       <li><strong>홍보</strong>: 앞으로 있을 모임. 모임 날짜가 지나면 자동으로 '지나온 기록'으로 옮겨져요.</li>
-      <li><strong>영역운동이란?</strong>: 영역운동 소개글·강의안. <code>#</code>으로 장을, <code>##</code>으로 카드를 나눠요.</li>
+      <li><strong>영역운동자료</strong>: 영역운동 선언문·기고문·강의안. <code>#</code>으로 장을, <code>##</code>으로 카드를 나눠요.</li>
     </ul>
   </section>
   <section class="pcard reveal">
@@ -451,7 +537,7 @@ def guide():
     return "\n".join(o)
 
 
-# ───────────────────────── 영역운동이란? (책모임과 같은 카드 덱) ─────────────────────────
+# ───────────────────────── 영역운동자료 (책모임과 같은 카드 덱) ─────────────────────────
 ABOUT = sorted((load(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(ROOT, "_data/about/*.json"))),
                key=lambda x: (x.get("order", 999), x["date"], x.get("issue", 0)))
 
@@ -491,7 +577,7 @@ def about_band(cur_slug, pre, cur_cat=None):
       <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a></nav>
       <img class="deck-mark" src="{pre}assets/img/field-logo.png" alt="" aria-hidden="true" width="414" height="420">
       <p class="kicker">Student For Christ</p>
-      {'<p class="deck-title">영역운동이란?</p>' if (cur_slug or cur_cat) else '<h1>영역운동이란?</h1>'}
+      {'<p class="deck-title">영역운동자료</p>' if (cur_slug or cur_cat) else '<h1>영역운동자료</h1>'}
       <p class="lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>
       <nav class="deck-tabs" aria-label="글 목록">{''.join(tabs)}</nav>
     </div>
@@ -501,7 +587,7 @@ def about_band(cur_slug, pre, cur_cat=None):
 def about_index(cat=None):
     """cat=None 이면 전체, 아니면 그 분류만 카드로 보여 준다."""
     pre = "../" if cat is None else "../../"
-    label = "영역운동이란?" if cat is None else cat_info(cat)[2]
+    label = "영역운동자료" if cat is None else cat_info(cat)[2]
     items = [a for a in ABOUT if cat is None or cat_of(a) == cat]
     o = [head(f"{label} · SFC 영역운동", "영역운동 선언문과 기고문, 강의안", pre + "assets/")]
     o.append(about_band(None, pre, cat))
@@ -531,7 +617,7 @@ def about_index(cat=None):
 def about_page(i):
     a = ABOUT[i]
     pre = "../../"
-    o = [head(f"{a['title']} · 영역운동이란?", a["summary"], pre + "assets/")]
+    o = [head(f"{a['title']} · 영역운동자료", a["summary"], pre + "assets/")]
     o.append(about_band(a["slug"], pre))
     chapters = []
     for c in a.get("cards", []):
