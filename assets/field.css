@@ -549,3 +549,6 @@ html { scroll-behavior: smooth; }
 .dcover-chapters li { padding: 0; transition: background .2s; }
 .dcover-chapters li:hover { background: rgba(255,255,255,.26); }
 .dcover-chapters a { display: block; padding: 5px 12px; color: inherit; text-decoration: none; }
+/* 자료 목록: 번호 대신 강사 사진 */
+.dtile-ph { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 6px 16px -8px rgba(20,25,60,.45); }
+@media (max-width: 560px) { .dtile-ph { width: 52px; height: 52px; } }
