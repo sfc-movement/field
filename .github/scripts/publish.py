@@ -318,6 +318,7 @@ def publish_about(issue):
            "kind": f.get("종류", "").strip() or "기고문",
            "tab": f.get("탭 이름", "").strip() or title[:10],
            "title": title, "summary": f.get("한 줄 요약", "").strip() or title,
+           "venue": (f.get("기고처", "").strip() if f.get("기고처", "").strip() not in ("", "_No response_") else None),
            "date": issue["created_at"][:10], "cover": cover[0] if cover else None,
            "cards": split_chapters(f.get("본문", ""), images),
            "share": lines(f.get("나눔 질문", "")), "prayer": lines(f.get("기도제목", "")),

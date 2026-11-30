@@ -516,7 +516,7 @@ def about_index(cat=None):
         o.append(f"""    <a class="dtile reveal" href="{pre}{a['path']}">
       <span class="dtile-no">{i:02d}</span>
       <span class="dtile-body">
-        <span class="dtile-meta"><span class="chip">{esc(cat_info(cat_of(a))[2])}</span><span>카드 {n}장</span></span>
+        <span class="dtile-meta"><span class="chip">{esc(cat_info(cat_of(a))[2])}</span>{f'<span class="dtile-venue">{esc(a["venue"])} 기고</span>' if a.get("venue") else ''}<span>카드 {n}장</span></span>
         <span class="dtile-title">{esc(a['title'])}</span>
         <span class="dtile-sum">{esc(a['summary'])}</span>
         {f'<span class="dtile-by">{esc(by)}</span>' if by else ''}
@@ -538,7 +538,7 @@ def about_page(i):
         if c.get("chapter") and c["chapter"] not in chapters:
             chapters.append(c["chapter"])
     chips = "".join(f"<li>{esc(ch)}</li>" for ch in chapters)
-    meta = esc(cat_info(cat_of(a))[2]) + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
+    meta = esc(cat_info(cat_of(a))[2]) + (f" · {esc(a['venue'])} 기고" if a.get("venue") else "") + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
     o.append(f"""  <div class="deck-progress" aria-hidden="true"><span></span></div>
   <main class="deck">
     <header class="dcover reveal">

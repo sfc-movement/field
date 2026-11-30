@@ -22,6 +22,12 @@ body:
     validations:
       required: true
   - type: input
+    id: venue
+    attributes:
+      label: 기고처
+      description: 기고문일 때만 — 어디에 실린 글인지 적어 주세요 (목록 카드에 보여요)
+      placeholder: "예: 2026년 C&C리더십"
+  - type: input
     id: summary
     attributes:
       label: 한 줄 요약
