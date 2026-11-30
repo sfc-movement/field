@@ -452,6 +452,4 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px 80px; }
 @media (prefers-reduced-motion: reduce) { .dcover-hint { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } .area, .post { transition: none; } }
 
 /* 강사 사진 */
-.dcover-by { display: inline-flex; align-items: center; gap: 10px; }
-.author-ph { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.85); }
 .dcard.dend img.dend-ph { max-width: none; margin: 0; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 20px -10px rgba(0,0,0,.35); }
