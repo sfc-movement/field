@@ -533,3 +533,13 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px 80px; }
 .tb-gnb > li.sel .tb-t { color: var(--navy); }
 .tb-gnb.picking > li.cur:not(.sel):not(.open) .tb-t { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .tb-gnb > li.tb-ink { transition: none; } }
+/* 강의안: 소제목·표·각주 */
+.dcard h3 { margin: 20px 0 0; font: 700 16.5px/1.5 var(--title); color: var(--navy); }
+.dtable { margin-top: 14px; overflow-x: auto; border-radius: 12px; border: 1px solid #e3e6f2; }
+.dtable table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
+.dtable th, .dtable td { padding: 9px 12px; border-bottom: 1px solid #e9ebf4; text-align: left; vertical-align: top; }
+.dtable thead th { background: var(--navy); color: #fff; font: 700 14px var(--sans); }
+.dtable tbody th { background: #f4f5fb; font: 700 13.5px var(--sans); color: var(--ink-soft); width: 34%; }
+.dtable tr:last-child > * { border-bottom: 0; }
+.dcard .dnote { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #f6f6fa; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
+.dcard sup { font-size: .7em; color: var(--navy); }
