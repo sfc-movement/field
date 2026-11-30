@@ -9,7 +9,7 @@
   <meta property="og:description" content="창조 세계를 함께 알아가고, 앎에서 나아가 살아냅니다">
   <meta property="og:image" content="https://sfc-movement.github.io/field/assets/img/field-logo.png">
   <link rel="icon" href="../assets/img/field-logo.png">
-  <link rel="stylesheet" href="../assets/field.css?v=ee35eefa">
+  <link rel="stylesheet" href="../assets/field.css?v=743fbb25">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -128,17 +128,33 @@
     const cur = /\/what\//.test(path) ? 'what' : /\/about\//.test(path) ? 'res' :
                 /\/(meetings|sketches)\//.test(path) ? 'news' : /\/guide\//.test(path) ? '' : 'fields';
     items.forEach(li => { if (li.dataset.k === cur) li.classList.add('cur'); });
-    const close = except => items.forEach(li => { if (li !== except) { li.classList.remove('open'); const b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+    // 강조 바: 누른 메뉴 아래로 미끄러지듯 이동하고, 그 메뉴의 하위메뉴를 고정해서 열어 둔다
+    const gnb = bar.querySelector('.tb-gnb');
+    const ink = document.createElement('li'); ink.className = 'tb-ink'; ink.setAttribute('aria-hidden', 'true'); gnb.append(ink);
+    let sel = null;
+    const place = () => {
+      items.forEach(x => x.classList.toggle('sel', x === sel));
+      gnb.classList.toggle('picking', !!sel);
+      if (!sel) { ink.style.opacity = 0; return; }
+      if (!ink.style.width) { ink.style.transition = 'none'; requestAnimationFrame(() => ink.style.transition = ''); }
+      ink.style.left = sel.offsetLeft + 'px'; ink.style.width = sel.offsetWidth + 'px'; ink.style.opacity = 1;
+    };
+    const shut = li => { li.classList.remove('open'); const b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); };
+    const close = except => { items.forEach(li => { if (li !== except) shut(li); }); if (!except) { sel = null; place(); } };
     items.filter(li => li.classList.contains('has-sub')).forEach(li => {
       const b = li.querySelector('button'); let t;
-      const open = () => { clearTimeout(t); close(li); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); };
+      const open = () => { clearTimeout(t); items.forEach(x => { if (x !== li && x !== sel) shut(x); }); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); };
       if (matchMedia('(hover: hover)').matches) {
-        li.addEventListener('mouseenter', open);
-        li.addEventListener('mouseleave', () => { t = setTimeout(() => { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }, 150); });
+        li.addEventListener('mouseenter', () => { if (!sel || sel === li) open(); });
+        li.addEventListener('mouseleave', () => { if (sel !== li) t = setTimeout(() => shut(li), 150); });
       }
-      b.addEventListener('click', () => li.classList.contains('open') ? close() : open());
-      li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+      b.addEventListener('click', () => {
+        if (sel === li) { shut(li); sel = null; place(); return; }
+        if (sel) shut(sel);
+        open(); sel = li; place();
+      });
     });
+    place(); addEventListener('resize', place); document.fonts && document.fonts.ready.then(place);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
     const burger = bar.querySelector('.tb-burger'), drawer = bar.querySelector('.tb-drawer');

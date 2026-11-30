@@ -524,3 +524,12 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px 80px; }
 .empty.prep b { font-size: 20px; margin-bottom: 8px; }
 .tb-t { white-space: nowrap; }
 @media (max-width: 1060px) { .tb-t { padding: 0 12px; font-size: 15px; } }
+
+/* 상단 메뉴: 누른 메뉴 아래 강조 바 (미끄러지듯 이동, 하위메뉴 고정) */
+.tb-gnb { position: relative; }
+.tb-gnb > li.tb-ink { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--heart); opacity: 0; pointer-events: none;
+  transition: left .32s var(--ease), width .32s var(--ease), opacity .2s; }
+.tb-gnb > li.cur .tb-t { box-shadow: none; }
+.tb-gnb > li.sel .tb-t { color: var(--navy); }
+.tb-gnb.picking > li.cur:not(.sel):not(.open) .tb-t { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .tb-gnb > li.tb-ink { transition: none; } }
