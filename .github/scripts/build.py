@@ -528,7 +528,7 @@ def about_page(i):
       <p class="dcover-meta"><span class="dcover-no">{i + 1:02d}</span>{meta}</p>
       <h1>{esc(a['title'])}</h1>
       <p class="dcover-sum">{esc(a['summary'])}</p>
-      {f'<p class="dcover-by">{esc(a["author_label"])}</p>' if a.get("author_label") else ''}
+      {(f'<p class="dcover-by"><img class="author-ph" src="{esc(a["author_photo"])}" alt="" width="44" height="44">{esc(a["author_label"])}</p>' if a.get("author_photo") else f'<p class="dcover-by">{esc(a["author_label"])}</p>') if a.get("author_label") else ''}
       {f'<ul class="dcover-chapters">{chips}</ul>' if chips else ''}
       <p class="dcover-hint">아래로 넘겨 주세요 ↓</p>
     </header>""")
@@ -554,6 +554,7 @@ def about_page(i):
     nav = (f'<a href="{pre}{prev_["path"]}"><small>← 이전 글</small>{esc(prev_["title"])}</a>' if prev_ else "<span></span>") + \
           (f'<a class="next" href="{pre}{next_["path"]}"><small>다음 글 →</small>{esc(next_["title"])}</a>' if next_ else "<span></span>")
     o.append(f"""    <footer class="dcard dend reveal">
+      {f'<img class="dend-ph" src="{esc(a["author_photo"])}" alt="{esc(a.get("sign") or a.get("author_label") or "")}" width="96" height="96">' if a.get("author_photo") else ''}
       <p class="dend-sign">{esc(a.get('sign') or '함께 읽어 주셔서 고맙습니다.')}</p>
       <div class="links"><button type="button" class="copy-link">링크 복사</button><a class="ig-link" href="{pre}about/">전체 글 보기</a></div>
       {f'<nav class="dend-nav">{nav}</nav>' if (prev_ or next_) else ''}
