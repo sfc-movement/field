@@ -642,7 +642,7 @@ def about_page(i):
     for c in a.get("cards", []):
         if c.get("chapter") and c["chapter"] not in chapters:
             chapters.append(c["chapter"])
-    chips = "".join(f"<li>{esc(ch)}</li>" for ch in chapters)
+    chips = "".join(f'<li><a href="#ch-{k + 1}">{esc(ch)}</a></li>' for k, ch in enumerate(chapters))
     meta = esc(cat_info(cat_of(a))[2]) + (f" · {esc(a['venue'])} 기고" if a.get("venue") else "") + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
     o.append(f"""  <div class="deck-progress" aria-hidden="true"><span></span></div>
   <main class="deck">
@@ -659,7 +659,7 @@ def about_page(i):
     for c in a.get("cards", []):
         if c.get("chapter") and c["chapter"] != cur:
             cur = c["chapter"]
-            o.append(f'    <h2 class="dchapter reveal">{esc(cur)}</h2>')
+            o.append(f'    <h2 class="dchapter reveal" id="ch-{chapters.index(cur) + 1}">{esc(cur)}</h2>')
         n += 1
         o.append(f"""    <section class="dcard reveal{' key' if c.get('key') else ''}">
       <span class="dcard-no">{n:02d}</span>
