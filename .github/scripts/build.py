@@ -85,9 +85,11 @@ def topnav(root):
     <a class="tb-brand" href="{root}"><img src="{root}assets/img/field-logo.png" alt="" width="34" height="34"><span><b>SFC 영역운동</b><small>영역협의체</small></span></a>
     <nav class="tb-nav" aria-label="주 메뉴">
       <ul class="tb-gnb">
-        <li data-k="what"><a class="tb-t" href="{root}about/intro-lecture/">영역운동이란?</a></li>
+        <li data-k="what"><a class="tb-t" href="{root}what/">영역운동이란?</a></li>
         <li data-k="res" class="has-sub"><button type="button" class="tb-t" aria-expanded="false">영역운동자료</button>
           <ul class="tb-sub"><li><a href="{root}about/">전체</a></li>{res}</ul></li>
+        <li data-k="news" class="has-sub"><button type="button" class="tb-t" aria-expanded="false">모임안내/사역스케치</button>
+          <ul class="tb-sub"><li><a href="{root}meetings/">모임안내</a></li><li><a href="{root}sketches/">사역스케치</a></li></ul></li>
         <li data-k="fields" class="has-sub"><button type="button" class="tb-t" aria-expanded="false">영역협의체</button>
           <div class="tb-sub tb-fields"><a class="tb-home" href="{root}">영역협의체 홈</a><ul>{fields}</ul>
           <p class="tb-note">진하게 보이는 네 영역은 영역장이 세워진 영역이에요</p></div></li>
@@ -96,8 +98,9 @@ def topnav(root):
     <button type="button" class="tb-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="tb-drawer">{burger}</button>
   </div>
   <nav class="tb-drawer" id="tb-drawer" aria-label="전체 메뉴">
-    <a class="tb-d-link" href="{root}about/intro-lecture/">영역운동이란?</a>
+    <a class="tb-d-link" href="{root}what/">영역운동이란?</a>
     <details><summary>영역운동자료</summary><ul><li><a href="{root}about/">전체</a></li>{res}</ul></details>
+    <details><summary>모임안내/사역스케치</summary><ul><li><a href="{root}meetings/">모임안내</a></li><li><a href="{root}sketches/">사역스케치</a></li></ul></details>
     <details><summary>영역협의체</summary><a class="tb-home" href="{root}">영역협의체 홈</a><ul class="tb-fields-m">{fields}</ul></details>
   </nav>
 </header>
@@ -109,8 +112,8 @@ NAV_JS = """<script>
   const bar = document.getElementById('topbar'); if (bar) {
     const items = [...bar.querySelectorAll('.tb-gnb > li')];
     const path = location.pathname;
-    const cur = /\\/about\\/intro-lecture\\//.test(path) ? 'what' : /\\/about\\//.test(path) ? 'res' :
-                /\\/(guide)\\//.test(path) ? '' : 'fields';
+    const cur = /\\/what\\//.test(path) ? 'what' : /\\/about\\//.test(path) ? 'res' :
+                /\\/(meetings|sketches)\\//.test(path) ? 'news' : /\\/guide\\//.test(path) ? '' : 'fields';
     items.forEach(li => { if (li.dataset.k === cur) li.classList.add('cur'); });
     const close = except => items.forEach(li => { if (li !== except) { li.classList.remove('open'); const b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); } });
     items.filter(li => li.classList.contains('has-sub')).forEach(li => {
@@ -129,7 +132,7 @@ NAV_JS = """<script>
     burger.addEventListener('click', () => { const o = drawer.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); });
     const ds = [...drawer.querySelectorAll('details')];
     ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(x => { if (x !== d) x.open = false; }); }));
-    if (cur === 'res' && ds[0]) ds[0].open = true; else if (cur === 'fields' && ds[1]) ds[1].open = true;
+    const di = {res: 0, news: 1, fields: 2}[cur]; if (di !== undefined && ds[di]) ds[di].open = true;
     bar.addEventListener('click', e => {
       const a = e.target.closest('[data-soon]'); if (!a) return; e.preventDefault();
       const t = document.querySelector('.toast'); if (!t) return;
@@ -226,7 +229,7 @@ def hub():
         <p class="kicker">Student For Christ</p>
         <h1>영역운동</h1>
         <p class="lead">삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동</p>
-        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="about/intro-lecture/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기 ↓</a></div>
+        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="what/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기 ↓</a></div>
       </div>
       <img class="hero-logo" src="assets/img/field-logo.png" alt="Student For Christ 영역운동 로고" width="414" height="420">
     </div>
@@ -668,6 +671,62 @@ def about_page(i):
     return "\n".join(o).replace("</body>", DECK_JS + "</body>")
 
 
+
+# ───────────────────────── 영역운동이란? · 모임안내 · 사역스케치 ─────────────────────────
+def page_hero(title, lead, pre):
+    return f"""  <header class="hero hub page-hero">
+{SHAPES}
+    <div class="hero-inner">
+      <div class="hero-text">
+        <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a></nav>
+        <h1>{esc(title)}</h1>
+        <p class="lead">{esc(lead)}</p>
+      </div>
+    </div>
+  </header>"""
+
+
+def what_page():
+    pre = "../"
+    o = [head("영역운동이란? · SFC 영역운동", "영역운동을 소개합니다", pre + "assets/")]
+    o.append(page_hero("영역운동이란?", "삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동", pre))
+    o.append("""  <main>
+  <section class="section">
+    <div class="empty prep"><b>내용은 준비중입니다</b>영역운동을 소개하는 글을 곧 올릴게요.</div>
+  </section>
+  </main>""")
+    o.append(foot(pre + "assets/"))
+    return "\n".join(o)
+
+
+def feed_page(kind):
+    pre = "../"
+    if kind == "홍보":
+        title, lead = "모임안내", "영역마다 준비한 모임과 행사를 안내해요"
+        items = [p for p in POSTS if p["kind"] == "홍보"]
+        up = sorted((p for p in items if is_upcoming(p)), key=lambda p: p["date"])
+        past = [p for p in items if not is_upcoming(p)]
+        groups = [("다가오는 모임", up, "아직 예정된 모임이 없어요"), ("지난 모임", past, None)]
+    else:
+        title, lead = "사역스케치", "영역마다 함께한 모임과 사역을 기록해요"
+        items = [p for p in POSTS if p["kind"] == "스케치"]
+        groups = [("사역스케치", items, "아직 올라온 스케치가 없어요")]
+    o = [head(f"{title} · SFC 영역운동", lead, pre + "assets/")]
+    o.append(page_hero(title, lead, pre))
+    o.append("  <main>")
+    for h, ps, empty in groups:
+        if not ps and not empty:
+            continue
+        o.append(f"""  <section class="section">
+    <div class="section-head"><h2>{esc(h)}</h2><p>모든 영역</p></div>
+    <div class="feed">""")
+        o += [post_card(p, pre) for p in ps] if ps else [f'    <div class="empty"><b>{esc(empty)}</b>영역장 글쓰기로 첫 글을 올려 주세요.</div>']
+        o.append("    </div>\n  </section>")
+    o.append("  </main>")
+    o.append(foot(pre + "assets/"))
+    return "\n".join(o)
+
+
 REDIRECT = """<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>이동 중…</title>
 <link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}"></head>
@@ -685,6 +744,9 @@ def write(rel, text):
 def main():
     write("index.html", hub())
     write("guide/index.html", guide())
+    write("what/index.html", what_page())
+    write("meetings/index.html", feed_page("홍보"))
+    write("sketches/index.html", feed_page("스케치"))
     write("about/index.html", about_index())
     for c, path, _ in CATS:
         write(f"about/{path}/index.html", about_index(c))
