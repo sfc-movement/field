@@ -552,3 +552,5 @@ html { scroll-behavior: smooth; }
 /* 자료 목록: 번호 대신 강사 사진 */
 .dtile-ph { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 6px 16px -8px rgba(20,25,60,.45); }
 @media (max-width: 560px) { .dtile-ph { width: 52px; height: 52px; } }
+.dtile-ph.mark { object-fit: contain; padding: 11px; background: #fff; border: 1px solid #e3e6f2; box-sizing: border-box; }
+@media (max-width: 560px) { .dtile-ph.mark { padding: 9px; } }

@@ -619,7 +619,7 @@ def about_index(cat=None):
         n = sum(1 for c in a.get("cards", []))
         by = a.get("author_label") or a.get("sign") or ""
         o.append(f"""    <a class="dtile reveal" href="{pre}{a['path']}">
-      {f'<img class="dtile-ph" src="{pre}{a["path"]}{esc(a["author_photo"])}" alt="" width="64" height="64" loading="lazy">' if a.get("author_photo") else f'<span class="dtile-no">{i:02d}</span>'}
+      {f'<img class="dtile-ph" src="{pre}{a["path"]}{esc(a["author_photo"])}" alt="" width="64" height="64" loading="lazy">' if a.get("author_photo") else f'<img class="dtile-ph mark" src="{pre}assets/img/field-logo.png" alt="" width="64" height="64" loading="lazy">'}
       <span class="dtile-body">
         <span class="dtile-meta"><span class="chip">{esc(cat_info(cat_of(a))[2])}</span>{f'<span class="dtile-venue">{esc(a["venue"])} 기고</span>' if a.get("venue") else ''}<span>카드 {n}장</span></span>
         <span class="dtile-title">{esc(a['title'])}</span>
