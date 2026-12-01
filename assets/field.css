@@ -714,7 +714,8 @@ main, .deck-list { padding-left: var(--gut); padding-right: var(--gut); }
 
 /* ════ PC에서 본문 폭 넓히기 — 모바일처럼 가운데 좁게 몰리지 않게 ════ */
 .post-main { max-width: calc(920px + 2 * var(--gut)); }
-.deck { max-width: calc(780px + 2 * var(--gut)); padding-left: var(--gut); padding-right: var(--gut); }
+.deck { max-width: var(--wrap); padding: clamp(24px, 3vw, 44px) var(--gut) 72px; gap: clamp(16px, 2vw, 24px); }
+.dcard { padding: clamp(20px, 2.8vw, 36px) clamp(18px, 3.2vw, 44px); }
 @media (min-width: 900px) {
   /* 모임 안내: 요약은 맨 위 1줄, 포스터는 왼쪽에 고정, 안내·본문은 오른쪽 */
   .post-main.promo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; align-items: start; }
@@ -796,7 +797,7 @@ main:not(.deck-list):not(.post-main) > .page-lead + .section { margin-top: 28px;
 .sband .rby { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; font-family: var(--sans); font-weight: var(--w-menu); font-size: 14px; color: rgba(255,255,255,.9); }
 .sband .rby .piece { padding: 5px 14px 5px 11px; background: rgba(10,14,40,.28); color: #fff; font-size: 13px; --c: 8px; }
 .rhead { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.rhead .rsum { max-width: 44em; font-family: var(--sans); font-weight: var(--w-menu); font-size: var(--fs-read); line-height: 1.75; color: var(--ink-soft); }
+.rhead .rsum { max-width: 56em; font-family: var(--sans); font-weight: var(--w-menu); font-size: var(--fs-read); line-height: 1.75; color: var(--ink-soft); }
 .rtoc { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .rtoc a { display: block; padding: 7px 15px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; font-family: var(--sans); font-weight: var(--w-menu); font-size: 13.5px; color: var(--ink); text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
 .rtoc a:hover { background: #eef0fa; border-color: var(--navy); color: var(--navy); }
