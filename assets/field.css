@@ -554,3 +554,4 @@ html { scroll-behavior: smooth; }
 @media (max-width: 560px) { .dtile-ph { width: 52px; height: 52px; } }
 .dtile-ph.mark { object-fit: contain; padding: 11px; background: #fff; border: 1px solid #e3e6f2; box-sizing: border-box; }
 @media (max-width: 560px) { .dtile-ph.mark { padding: 9px; } }
+.pcard .post-note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #f6f6fa; font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); }
