@@ -14,7 +14,7 @@
   <link rel="icon" href="../assets/img/field-logo.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css">
-  <link rel="stylesheet" href="../assets/field.css?v=95785fbb">
+  <link rel="stylesheet" href="../assets/field.css?v=5c9e40d0">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -42,18 +42,16 @@
   </nav>
 </header>
 
-  <header class="hero deck-band">
-  <div class="hero-shapes" aria-hidden="true">
-    <svg class="heart" viewBox="0 0 100 92"><path fill="#5f6db8" d="M50 90 C20 66 0 50 0 27 C0 11 12 0 27 0 C37 0 45 6 50 14 C55 6 63 0 73 0 C88 0 100 11 100 27 C100 50 80 66 50 90Z"/></svg>
-    <svg class="circle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#17269b"/></svg>
-  </div>
-    <div class="hero-inner">
-      <nav class="crumb" aria-label="상위 페이지"><a href="../">영역운동</a></nav>
-      <img class="deck-mark" src="../assets/img/field-logo.png" alt="" aria-hidden="true" width="414" height="420">
-      <p class="kicker">Student For Christ</p>
-      <h1>영역운동자료</h1>
-      <p class="lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>
-      <nav class="deck-tabs" aria-label="글 목록"><a href="../about/" aria-current="page">전체</a><a href="../about/manifesto/">영역운동 선언문</a><a href="../about/essays/">기고문</a><a href="../about/lectures/">영역운동 강의안</a></nav>
+  <header class="sband has-lnb">
+    <div class="sband-in">
+      <div class="sband-text">
+        <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><span>영역운동자료</span></nav>
+        <h1 class="sband-title">영역운동자료</h1>
+        <p class="sband-lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>
+        
+      </div>
+      
+      <nav class="lnb" aria-label="자료 분류"><a class="piece" href="../about/" aria-current="page">전체</a><a class="piece" href="../about/manifesto/">영역운동 선언문</a><a class="piece" href="../about/essays/">기고문</a><a class="piece" href="../about/lectures/">영역운동 강의안</a></nav>
     </div>
   </header>
   <main class="deck-list">
@@ -196,7 +194,7 @@
     const on = () => { const h = document.documentElement; bar.style.transform = 'scaleX(' + Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')'; };
     window.addEventListener('scroll', on, { passive: true }); on();
   }
-  const cur = document.querySelector('.deck-tabs [aria-current]');
+  const cur = document.querySelector('.lnb [aria-current]');
   if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 </script>

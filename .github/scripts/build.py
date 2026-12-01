@@ -345,18 +345,11 @@ def room(a):
     upcoming = sorted((p for p in posts if is_upcoming(p)), key=lambda p: p["date"])
     past = [p for p in posts if not is_upcoming(p)]
     o = [head(f"{a['name']}영역 · SFC 영역운동", a["lead"], "../assets/")]
-    o.append(f"""  <header class="hero room" style="--band:{a['band']}">
-    <div class="hero-inner">
-      <img class="hero-shield" src="../assets/img/shield-{a['slug']}.png" alt="SFC {a['name']}영역 로고" width="180" height="182">
-      <div class="hero-text">
-        <nav class="crumb" aria-label="상위 페이지"><a href="../">영역운동</a><span aria-hidden="true">›</span><span>{a['code']} {a['name']}영역</span></nav>
-        <h1>{a['name']}영역</h1>
-        <p class="lead">{esc(a['lead'])}</p>
-        <div class="links">{ig_link(a['ig'], 'ig-link light')}</div>
-      </div>
-    </div>
-  </header>
-  <main class="room-main" style="--c:{a['color']}">
+    o.append(sband([(f"{a['code']} {a['name']}영역", None)], f"{a['name']}영역", "../",
+                   lead=a["lead"], band=a["band"], tabs=room_tabs(a["slug"], "../"), label="영역 메뉴",
+                   extra=f'<div class="links">{ig_link(a["ig"], "ig-link light")}</div>',
+                   shield=f'<img class="sband-shield" src="../assets/img/shield-{a["slug"]}.png" alt="SFC {a["name"]}영역 로고" width="180" height="182">'))
+    o.append(f"""  <main class="room-main" style="--c:{a['color']}">
   <aside class="room-side">
     <div class="side-card">
       <dl>
@@ -401,16 +394,9 @@ def room(a):
 def article_head(p, a, pre):
     kind_label = "모임 스케치" if p["kind"] == "스케치" else "모임 안내"
     when = p.get("when") if p["kind"] == "홍보" and p.get("when") else date_label(p["date"])
-    return f"""  <header class="hero article" style="--band:{a['band']}">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a><span aria-hidden="true">›</span><a href="{pre}{a['slug']}/">{a['name']}영역</a></nav>
-        <h1>{esc(p['title'])}</h1>
-        <p class="post-meta-line">{kind_label} · {esc(when)}</p>
-        <p class="lead">{esc(p['summary'])}</p>
-      </div>
-    </div>
-  </header>"""
+    feed = ("모임안내", f"{pre}meetings/") if p["kind"] == "홍보" else ("사역스케치", f"{pre}sketches/")
+    return sband([(f"{a['name']}영역", f"{pre}{a['slug']}/"), feed], p["title"], pre, lead=p["summary"], band=a["band"],
+                 extra=f'<p class="post-meta-line">{kind_label} · {esc(when)}</p>')
 
 
 def article_end(p, a, pre):
@@ -487,16 +473,9 @@ NEW = "https://github.com/sfc-movement/field/issues/new?template="
 
 def guide():
     o = [head("글 올리는 방법 · SFC 영역운동", "영역장이 홈페이지에 홍보와 스케치를 직접 올리는 방법", "../assets/")]
-    o.append(f"""  <header class="hero article">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <nav class="crumb" aria-label="상위 페이지"><a href="../">영역운동</a></nav>
-        <h1>홈페이지에 글 올리는 방법</h1>
-        <p class="lead">양식을 채우고 사진을 끌어다 놓으면, 간사님 승인 뒤 몇 분 안에 페이지가 만들어져요.</p>
-      </div>
-    </div>
-  </header>
-  <main class="post-main guide" style="--c:var(--navy)">
+    o.append(sband([("글 올리는 방법", None)], "홈페이지에 글 올리는 방법", "../",
+                   lead="양식을 채우고 사진을 끌어다 놓으면, 간사님 승인 뒤 몇 분 안에 페이지가 만들어져요."))
+    o.append(f"""  <main class="post-main guide" style="--c:var(--navy)">
   <section class="pcard reveal">
     <span class="pcard-no">준비</span>
     <h2>GitHub 계정 하나만 있으면 돼요</h2>
@@ -587,7 +566,7 @@ DECK_JS = """<script>
     const on = () => { const h = document.documentElement; bar.style.transform = 'scaleX(' + Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')'; };
     window.addEventListener('scroll', on, { passive: true }); on();
   }
-  const cur = document.querySelector('.deck-tabs [aria-current]');
+  const cur = document.querySelector('.lnb [aria-current]');
   if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 </script>
@@ -598,21 +577,10 @@ def about_band(cur_slug, pre, cur_cat=None):
     """cur_slug: 글 페이지일 때 글 slug / cur_cat: 메뉴 페이지일 때 분류 이름"""
     if cur_slug and not cur_cat:
         cur_cat = cat_of(next(a for a in ABOUT if a["slug"] == cur_slug))
-    tabs = [f'<a href="{pre}about/"' + (' aria-current="page"' if not cur_slug and not cur_cat else '') + '>전체</a>']
-    for c, path, label in CATS:
-        tabs.append(f'<a href="{pre}about/{path}/"' + (' aria-current="page"' if c == cur_cat else '') + f'>{label}</a>')
-    compact = " compact" if (cur_slug or cur_cat) else ""
-    return f"""  <header class="hero deck-band{compact}">
-{SHAPES}
-    <div class="hero-inner">
-      <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a></nav>
-      <img class="deck-mark" src="{pre}assets/img/field-logo.png" alt="" aria-hidden="true" width="414" height="420">
-      <p class="kicker">Student For Christ</p>
-      {'<p class="deck-title">영역운동자료</p>' if (cur_slug or cur_cat) else '<h1>영역운동자료</h1>'}
-      <p class="lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>
-      <nav class="deck-tabs" aria-label="글 목록">{''.join(tabs)}</nav>
-    </div>
-  </header>"""
+    t = [("전체", f"{pre}about/", not cur_slug and not cur_cat)] + [(label, f"{pre}about/{path}/", c == cur_cat) for c, path, label in CATS]
+    return sband([("영역운동자료", f"{pre}about/" if (cur_slug or cur_cat) else None)], "영역운동자료", pre,
+                 lead="" if (cur_slug or cur_cat) else "영역운동 선언문과 기고문, 강의안을 모았어요", tabs=t, label="자료 분류",
+                 title_tag="p" if (cur_slug or cur_cat) else "h1")
 
 
 def about_index(cat=None):
@@ -700,18 +668,43 @@ def about_page(i):
 
 
 
-# ───────────────────────── 영역운동이란? · 모임안내 · 사역스케치 ─────────────────────────
-def page_hero(title, lead, pre):
-    return f"""  <header class="hero hub page-hero">
-{SHAPES}
-    <div class="hero-inner">
-      <div class="hero-text">
-        <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a></nav>
-        <h1>{esc(title)}</h1>
-        <p class="lead">{esc(lead)}</p>
+
+# ───────────────────────── 하위 페이지 색띠 (대학청년사역부 sub-hero와 같은 구성) ─────────────────────────
+def sband(crumbs, title, pre, lead="", tabs=None, band=None, extra="", shield="", title_tag="h1", label="하위 메뉴"):
+    """crumbs: [(이름, 주소 또는 None)] · tabs: [(이름, 주소, 현재여부)]"""
+    cr = [f'<a href="{pre}">홈</a>']
+    for name, href in crumbs:
+        cr.append('<span aria-hidden="true">›</span>' + (f'<a href="{href}">{esc(name)}</a>' if href else f'<span>{esc(name)}</span>'))
+    lnb = ""
+    if tabs:
+        lnb = f'<nav class="lnb" aria-label="{esc(label)}">' + "".join(
+            f'<a class="piece" href="{h}"' + (' aria-current="page"' if cur else '') + f'>{esc(n)}</a>' for n, h, cur in tabs) + "</nav>"
+    style = f' style="--band:{band}"' if band else ""
+    return f"""  <header class="sband{' has-lnb' if tabs else ''}{' has-shield' if shield else ''}"{style}>
+    <div class="sband-in">
+      <div class="sband-text">
+        <nav class="crumb" aria-label="현재 위치">{''.join(cr)}</nav>
+        <{title_tag} class="sband-title">{esc(title)}</{title_tag}>
+        {f'<p class="sband-lead">{esc(lead)}</p>' if lead else ''}
+        {extra}
       </div>
+      {shield}
+      {lnb}
     </div>
   </header>"""
+
+
+def room_tabs(cur_slug, pre):
+    return [(f"{x['name']}영역", f"{pre}{x['slug']}/", x["slug"] == cur_slug) for x in AREAS]
+
+
+def news_tabs(cur, pre):
+    return [("모임안내", f"{pre}meetings/", cur == "홍보"), ("사역스케치", f"{pre}sketches/", cur == "스케치")]
+
+# ───────────────────────── 영역운동이란? · 모임안내 · 사역스케치 ─────────────────────────
+def page_hero(title, lead, pre, kind=None):
+    return sband([(title, None)] if not kind else [("모임안내/사역스케치", None)], title, pre, lead=lead,
+                 tabs=news_tabs(kind, pre) if kind else None, label="모임안내·사역스케치")
 
 
 def what_page():
@@ -740,7 +733,7 @@ def feed_page(kind):
         items = [p for p in POSTS if p["kind"] == "스케치"]
         groups = [("사역스케치", items, "아직 올라온 스케치가 없어요")]
     o = [head(f"{title} · SFC 영역운동", lead, pre + "assets/")]
-    o.append(page_hero(title, lead, pre))
+    o.append(page_hero(title, lead, pre, kind))
     o.append("  <main>")
     for h, ps, empty in groups:
         if not ps and not empty:

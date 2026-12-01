@@ -675,3 +675,56 @@ main, .deck-list { padding-left: var(--gut); padding-right: var(--gut); }
 /* 게시물: 읽는 폭 680px을 그대로 유지(좌우 여백은 바깥에) */
 .post-main { max-width: calc(680px + 2 * var(--gut)); }
 @media (max-width: 899px) { .hero.article { padding-left: var(--gut); padding-right: var(--gut); } }
+
+/* ════ 하위 페이지 색띠 — 대학청년사역부 sub-hero와 같은 구성 ════
+   [홈 › 위치] → 큰 제목(GmarketSans) → 설명 → 아래 끝에 붙는 메뉴 탭(lnb). 영역 페이지는 오른쪽에 방패. */
+.piece { border-radius: 999px 0 0 999px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--c, 10px)) 100%, 0 100%); }
+.sband { background: var(--band, var(--navy)); color: #fff; }
+.sband-in { max-width: var(--wrap); margin: 0 auto; padding: 40px var(--gut); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; align-items: center; }
+.sband.has-lnb .sband-in { padding-bottom: 0; }
+.sband.has-shield .sband-in { grid-template-columns: minmax(0, 1fr) auto; }
+.sband .crumb { margin: 0; justify-content: flex-start; font: 500 13px var(--sans); color: rgba(255,255,255,.75); }
+.sband .crumb a { color: #fff; background: rgba(255,255,255,.14); padding: 4px 11px; border-radius: 99px; text-decoration: none; }
+.sband .crumb a:hover { background: rgba(255,255,255,.26); }
+.sband-title { margin: 14px 0 0; font: 700 clamp(30px, 4vw, 44px)/1.15 var(--display); letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.sband-lead { margin-top: 14px; max-width: 40em; font-size: var(--fs-read); line-height: 1.7; color: rgba(255,255,255,.9); text-wrap: pretty; }
+.sband .post-meta-line { margin-top: 12px; }
+.sband .links { margin-top: 18px; }
+.sband-shield { width: 132px; height: auto; filter: drop-shadow(0 14px 22px rgba(8,12,45,.35)); }
+.sband .lnb { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 28px; }
+.sband .lnb a { --c: 12px; padding: 13px 22px 12px 18px; font: 500 16px var(--sans); color: rgba(255,255,255,.88); background: rgba(255,255,255,.1); text-decoration: none; }
+.sband .lnb a[aria-current] { background: var(--paper); color: var(--ink); font-weight: 600; }
+.sband .lnb a:not([aria-current]):hover { background: rgba(255,255,255,.2); color: #fff; }
+.sband .lnb a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* 색띠·첫 화면 안의 버튼: 대학청년사역부 칩과 같은 조각 모양 */
+.hero .links a, .sband .links a { --c: 9px; height: auto; padding: 7px 16px 7px 13px; border: 0; border-radius: 999px 0 0 999px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--c)) 100%, 0 100%); background: rgba(255,255,255,.14); color: #fff; font: 500 13px/1.3 var(--sans); }
+.hero .links a:hover, .sband .links a:hover { background: rgba(255,255,255,.26); }
+.hero .links { gap: 8px; }
+
+@media (max-width: 640px) {
+  .sband-in { padding-top: 28px; padding-bottom: 32px; }
+  .sband-shield { width: 76px; }
+  .sband .lnb { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gut)); padding-right: var(--gut); margin-top: 22px; }
+  .sband .lnb::-webkit-scrollbar { display: none; }
+  .sband .lnb a { flex: none; padding: 11px 16px 10px 14px; font-size: 15px; }
+  .sband-lead { font-size: 15.5px; }
+}
+
+/* ════ PC에서 본문 폭 넓히기 — 모바일처럼 가운데 좁게 몰리지 않게 ════ */
+.post-main { max-width: calc(920px + 2 * var(--gut)); }
+.deck { max-width: calc(780px + 2 * var(--gut)); padding-left: var(--gut); padding-right: var(--gut); }
+@media (min-width: 900px) {
+  /* 모임 안내: 포스터는 왼쪽에 고정, 안내·본문은 오른쪽 */
+  .post-main.promo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; align-items: start; }
+  .post-main.promo > .post-poster { grid-column: 1; grid-row: 1 / span 30; position: sticky; top: calc(var(--top-h) + 24px); }
+  .post-main.promo > :not(.post-poster) { grid-column: 2; }
+  .post-main.promo:not(:has(.post-poster)) { display: flex; }
+  .guide .guide-btns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* 색띠 대비 보정: 밝은 영역색(환경·의료·통일) 위에서도 4.5:1 — 글자는 흰색, 칩 바탕은 어둡게 */
+.sband .crumb, .sband-lead, .sband .post-meta-line, .sband .lnb a { color: #fff; }
+.sband .crumb a, .sband .lnb a:not([aria-current]), .sband .links a { background: rgba(10,14,40,.2); }
+.sband .crumb a:hover, .sband .lnb a:not([aria-current]):hover, .sband .links a:hover { background: rgba(10,14,40,.32); }
+.sband .lnb a[aria-current] { color: var(--ink); }
