@@ -1,0 +1,34 @@
+# SFC 영역운동 홈페이지 (field) — 관리 지침
+
+- 주소: https://sfc-movement.github.io/field/ (GitHub Pages, `main` 브랜치 루트)
+- 관리 요청자: 대학청년사역부 최 간사님(총무). 호칭은 "간사님".
+- 디자인: 대학청년사역부 홈페이지(`cyam`)와 같은 상단 메뉴·글꼴(제목 GmarketSans, 본문 Paperlogy) 문법을 따른다.
+
+## 파일 구조 — 자동 생성되는 .html 은 직접 고치지 않는다
+
+| 파일 | 역할 |
+|---|---|
+| `_data/site.json` | 선언문, 18개 영역 목록 |
+| `_data/areas.json` | 네 영역(의료 `medical` · 통일 `unification` · 환경 `environment` · 공학 `engineering`) 색·로고·소개·영역장 인사 |
+| `_data/about/*.json` | 영역운동자료(선언문·강의안·기고문 등) 카드 덱 데이터 |
+| `_data/posts/*.json` | 게시물(스케치·홍보) 데이터. 이슈 승인 시 `publish.py`가 생성. 직접 고쳐도 된다 |
+| `assets/field.css` | 전체 스타일 |
+| `.github/scripts/build.py` | 데이터로 홈, 영역 방, 게시물, `about/`, `guide/`, `what/`, `meetings/`, `sketches/` 페이지 생성 |
+| `.github/scripts/publish.py` | 이슈에 `승인`/`삭제` 라벨이 붙으면 게시물 데이터와 페이지를 반영 |
+| `.github/workflows/rebuild.yml` | 데이터/스크립트/CSS 푸시 및 매일 자정(KST) 자동 재빌드(지나간 홍보를 '지나온 기록'으로 이동) |
+| `environment/2026-11-bookclub/` | 손으로 만든 외부(external) 게시물 페이지 — `build.py`가 덮어쓰지 않음 |
+
+작업 순서: `_data/`·`assets/`·`.github/scripts/` 수정 → `python3 .github/scripts/build.py` → 브라우저(390px·1440px) 확인 → 커밋·푸시(1~2분 뒤 반영).
+
+## 합의된 원칙
+
+- 제목 위 작은 머리글, 01/02 번호, 카드 왼쪽 색 막대, 유니코드 화살표 같은 'AI 티' 나는 장식은 쓰지 않는다.
+- 상단 메뉴는 마우스를 올린 메뉴의 하위메뉴만 펼친다.
+- 모임 스케치 등 AI로 정리한 글에는 원문 맥락을 해치지 않도록 다듬고 필요시 고지를 둔다.
+
+## 공동관리 (Claude + Antigravity)
+
+- 이 저장소는 Claude와 Antigravity가 함께 `main` 브랜치에 커밋한다.
+- **작업 시작 전과 푸시 직전에 반드시 `git pull --rebase`** 해서 상대 쪽 작업이나 `sfc-field-bot`(이슈 승인·자정 재빌드) 커밋과 충돌하지 않게 한다.
+- 자동 생성된 `.html`에서 충돌이 나면 손으로 합치지 말고, `_data/` 원본만 맞춘 뒤 `python3 .github/scripts/build.py`로 다시 생성한다.
+- 커밋 메시지는 한국어 한 줄(`영역/페이지: 바꾼 내용`)로 통일한다.
