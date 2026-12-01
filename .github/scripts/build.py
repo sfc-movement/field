@@ -472,10 +472,11 @@ NEW = "https://github.com/sfc-movement/field/issues/new?template="
 
 
 def guide():
+    lead = "양식을 채우고 사진을 끌어다 놓으면, 간사님 승인 뒤 몇 분 안에 페이지가 만들어져요."
     o = [head("글 올리는 방법 · SFC 영역운동", "영역장이 홈페이지에 홍보와 스케치를 직접 올리는 방법", "../assets/")]
-    o.append(sband([("글 올리는 방법", None)], "홈페이지에 글 올리는 방법", "../",
-                   lead="양식을 채우고 사진을 끌어다 놓으면, 간사님 승인 뒤 몇 분 안에 페이지가 만들어져요."))
+    o.append(sband([("글 올리는 방법", None)], "홈페이지에 글 올리는 방법", "../"))
     o.append(f"""  <main class="post-main guide" style="--c:var(--navy)">
+  <p class="page-lead">{esc(lead)}</p>
   <section class="pcard reveal">
     <span class="pcard-no">준비</span>
     <h2>GitHub 계정 하나만 있으면 돼요</h2>
@@ -579,7 +580,7 @@ def about_band(cur_slug, pre, cur_cat=None):
         cur_cat = cat_of(next(a for a in ABOUT if a["slug"] == cur_slug))
     t = [("전체", f"{pre}about/", not cur_slug and not cur_cat)] + [(label, f"{pre}about/{path}/", c == cur_cat) for c, path, label in CATS]
     return sband([("영역운동자료", f"{pre}about/" if (cur_slug or cur_cat) else None)], "영역운동자료", pre,
-                 lead="" if (cur_slug or cur_cat) else "영역운동 선언문과 기고문, 강의안을 모았어요", tabs=t, label="자료 분류",
+                 tabs=t, label="자료 분류",
                  title_tag="p" if (cur_slug or cur_cat) else "h1")
 
 
@@ -593,6 +594,8 @@ def about_index(cat=None):
     o.append('  <main class="deck-list">')
     if cat:
         o.append(f'    <h1 class="deck-list-title">{esc(label)}</h1>')
+    else:
+        o.append('    <p class="page-lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>')
     if not items:
         o.append(f'    <div class="empty"><b>아직 올라온 {esc(label if cat else "글")}이 없어요</b><span>곧 채워질 거예요.</span></div>')
     for i, a in enumerate(items, 1):
@@ -702,16 +705,18 @@ def news_tabs(cur, pre):
     return [("모임안내", f"{pre}meetings/", cur == "홍보"), ("사역스케치", f"{pre}sketches/", cur == "스케치")]
 
 # ───────────────────────── 영역운동이란? · 모임안내 · 사역스케치 ─────────────────────────
-def page_hero(title, lead, pre, kind=None):
-    return sband([(title, None)] if not kind else [("모임안내/사역스케치", None)], title, pre, lead=lead,
+def page_hero(title, pre, kind=None):
+    return sband([(title, None)] if not kind else [("모임안내/사역스케치", None)], title, pre,
                  tabs=news_tabs(kind, pre) if kind else None, label="모임안내·사역스케치")
 
 
 def what_page():
     pre = "../"
+    lead = "삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동"
     o = [head("영역운동이란? · SFC 영역운동", "영역운동을 소개합니다", pre + "assets/")]
-    o.append(page_hero("영역운동이란?", "삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동", pre))
-    o.append("""  <main>
+    o.append(page_hero("영역운동이란?", pre))
+    o.append(f"""  <main>
+  <p class="page-lead">{esc(lead)}</p>
   <section class="section">
     <div class="empty prep"><b>내용은 준비중입니다</b>영역운동을 소개하는 글을 곧 올릴게요.</div>
   </section>
@@ -733,8 +738,8 @@ def feed_page(kind):
         items = [p for p in POSTS if p["kind"] == "스케치"]
         groups = [("사역스케치", items, "아직 올라온 스케치가 없어요")]
     o = [head(f"{title} · SFC 영역운동", lead, pre + "assets/")]
-    o.append(page_hero(title, lead, pre, kind))
-    o.append("  <main>")
+    o.append(page_hero(title, pre, kind))
+    o.append(f'  <main>\n  <p class="page-lead">{esc(lead)}</p>')
     for h, ps, empty in groups:
         if not ps and not empty:
             continue

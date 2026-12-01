@@ -728,3 +728,13 @@ main, .deck-list { padding-left: var(--gut); padding-right: var(--gut); }
 .sband .crumb a, .sband .lnb a:not([aria-current]), .sband .links a { background: rgba(10,14,40,.2); }
 .sband .crumb a:hover, .sband .lnb a:not([aria-current]):hover, .sband .links a:hover { background: rgba(10,14,40,.32); }
 .sband .lnb a[aria-current] { color: var(--ink); }
+
+/* 목록·안내 페이지 소개 문구 — 대학청년사역부 .rlead와 같은 위치·결 */
+.page-lead { margin: 0; max-width: 44em; font-family: var(--sans); font-weight: var(--w-menu); font-size: var(--fs-read); line-height: 1.7; color: var(--ink-soft); }
+.deck-list > .page-lead { margin-bottom: 8px; }
+main:not(.deck-list):not(.post-main) > .page-lead { margin-top: 44px; }
+main:not(.deck-list):not(.post-main) > .page-lead + .section { margin-top: 28px; }
+@media (max-width: 640px) {
+  main:not(.deck-list):not(.post-main) > .page-lead { margin-top: 28px; }
+  main:not(.deck-list):not(.post-main) > .page-lead + .section { margin-top: 22px; }
+}
