@@ -791,3 +791,13 @@ main:not(.deck-list):not(.post-main) > .page-lead + .section { margin-top: 28px;
   .chan-list { grid-template-columns: minmax(0, 1fr); }
   .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 }
+
+/* ════ 자료 개별 페이지 상단 메타(.rby) · 본문 상단 요약·목차(.rhead) — 대학청년사역부와 동일 구성 ════ */
+.sband .rby { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; font-family: var(--sans); font-weight: var(--w-menu); font-size: 14px; color: rgba(255,255,255,.9); }
+.sband .rby .piece { padding: 5px 14px 5px 11px; background: rgba(10,14,40,.28); color: #fff; font-size: 13px; --c: 8px; }
+.rhead { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.rhead .rsum { max-width: 44em; font-family: var(--sans); font-weight: var(--w-menu); font-size: var(--fs-read); line-height: 1.75; color: var(--ink-soft); }
+.rtoc { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rtoc a { display: block; padding: 7px 15px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; font-family: var(--sans); font-weight: var(--w-menu); font-size: 13.5px; color: var(--ink); text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+.rtoc a:hover { background: #eef0fa; border-color: var(--navy); color: var(--navy); }
+.rhead + .dchapter { margin-top: 10px; }

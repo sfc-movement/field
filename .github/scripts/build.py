@@ -649,25 +649,35 @@ def about_index(cat=None):
 def about_page(i):
     a = ABOUT[i]
     pre = "../../"
+    cat_key = cat_of(a)
+    _, cat_path, cat_label = cat_info(cat_key)
+    n_cards = len(a.get("cards", []))
+    by_parts = []
+    if a.get("venue"):
+        by_parts.append(f"{a['venue']} 기고")
+    if a.get("author_label"):
+        by_parts.append(a["author_label"])
+    by_parts.append(f"카드 {n_cards}장")
+    rby = f'<p class="rby"><span class="piece">{esc(cat_label)}</span>{esc(" · ".join(by_parts))}</p>'
+    tabs = [("전체", f"{pre}about/", False)] + [(label, f"{pre}about/{path}/", c == cat_key) for c, path, label in CATS]
+    crumbs = [("영역운동자료", f"{pre}about/"), (cat_label, f"{pre}about/{cat_path}/")]
     o = [head(f"{a['title']} · 영역운동자료", a["summary"], pre + "assets/")]
-    o.append(about_band(a["slug"], pre))
+    o.append(sband(crumbs, a["title"], pre, tabs=tabs, extra=rby, label="자료 분류"))
     chapters = []
     for c in a.get("cards", []):
         if c.get("chapter") and c["chapter"] not in chapters:
             chapters.append(c["chapter"])
     chips = "".join(f'<li><a href="#ch-{k + 1}">{esc(ch)}</a></li>' for k, ch in enumerate(chapters))
-    meta = esc(cat_info(cat_of(a))[2]) + (f" · {esc(a['venue'])} 기고" if a.get("venue") else "") + (f" · {date_label(a['date'])}" if a.get("show_date", True) else "")
+    head_parts = []
+    if a.get("summary"):
+        head_parts.append(f'      <p class="rsum">{esc(a["summary"])}</p>')
+    if chips:
+        head_parts.append(f'      <ul class="rtoc">{chips}</ul>')
+    rhead = ('    <section class="rhead" aria-label="요약과 목차">\n' + "\n".join(head_parts) + "\n    </section>") if head_parts else ""
+    cover = f'    <figure class="post-cover reveal"><img src="{esc(a["cover"])}" alt=""></figure>\n' if a.get("cover") else ""
     o.append(f"""  <div class="deck-progress" aria-hidden="true"><span></span></div>
   <main class="deck">
-    <header class="dcover reveal">
-      {f'<img class="dcover-img" src="{esc(a["cover"])}" alt="">' if a.get("cover") else ''}
-      <p class="dcover-meta"><span class="dcover-no">{i + 1:02d}</span>{meta}</p>
-      <h1>{esc(a['title'])}</h1>
-      <p class="dcover-sum">{esc(a['summary'])}</p>
-      {f'<p class="dcover-by">{esc(a["author_label"])}</p>' if a.get("author_label") else ''}
-      {f'<ul class="dcover-chapters">{chips}</ul>' if chips else ''}
-      <p class="dcover-hint">아래로 넘겨 주세요{ARD}</p>
-    </header>""")
+{cover}{rhead}""")
     cur, n = None, 0
     for c in a.get("cards", []):
         if c.get("chapter") and c["chapter"] != cur:
