@@ -346,16 +346,17 @@ def room(a):
     past = [p for p in posts if not is_upcoming(p)]
     o = [head(f"{a['name']}영역 · SFC 영역운동", a["lead"], "../assets/")]
     o.append(sband([(f"{a['code']} {a['name']}영역", None)], f"{a['name']}영역", "../",
-                   lead=a["lead"], band=a["band"], tabs=room_tabs(a["slug"], "../"), label="영역 메뉴",
-                   extra=f'<div class="links">{ig_link(a["ig"], "ig-link light")}</div>',
+                   band=a["band"], tabs=room_tabs(a["slug"], "../"), label="영역 메뉴",
                    shield=f'<img class="sband-shield" src="../assets/img/shield-{a["slug"]}.png" alt="SFC {a["name"]}영역 로고" width="180" height="182">'))
     o.append(f"""  <main class="room-main" style="--c:{a['color']}">
+  <p class="page-lead">{esc(a['lead'])}</p>
   <aside class="room-side">
     <div class="side-card">
       <dl>
         <div><dt>영역 번호</dt><dd>{a['code']} {a['name']}영역</dd></div>
+        <div><dt>인스타그램</dt><dd>{ig_link(a['ig'])}</dd></div>
       </dl>
-      <nav class="side-nav" aria-label="이 페이지 안에서 이동"><a href="#letter">영역장 인사</a><a href="#upcoming">다가오는 모임</a><a href="#past">지나온 기록</a><a href="../">← 영역운동 홈</a></nav>
+      <nav class="side-nav" aria-label="이 페이지 안에서 이동"><a href="#letter">영역장 인사</a><a href="#upcoming">다가오는 모임</a><a href="#past">지나온 기록</a><a href="../">{ARL}영역운동 홈</a></nav>
     </div>
   </aside>
   <div class="room-content">""")
@@ -382,7 +383,7 @@ def room(a):
         o.append('    <div class="feed">\n' + "\n".join(post_card(p, "../") for p in past) + "\n    </div>")
     else:
         o.append('    <div class="empty reveal"><b>아직 기록이 없어요</b>모임이 끝나면 스케치가 이곳에 쌓여요.</div>')
-    o.append("""  </section>
+    o.append(f"""  </section>
   <p class="back"><a href="../">{ARL}영역운동 홈으로</a></p>
   </div>
   </main>""")
