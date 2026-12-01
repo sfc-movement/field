@@ -161,8 +161,14 @@ NAV_JS = """<script>
 """
 
 
+SITE_URL = "https://sfc-movement.github.io/field/"
+ARR = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+ARL = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>'
+ARD = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>'
+
+
 def head(title, desc, a, image=None):
-    img = image or "https://sfc-movement.github.io/field/assets/img/field-logo.png"
+    img = image or SITE_URL + "assets/img/og-default.jpg"
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -170,10 +176,14 @@ def head(title, desc, a, image=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{esc(img)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#323c81">
   <link rel="icon" href="{a}img/field-logo.png">
+  <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
   <link rel="stylesheet" href="{a}field.css?v={CSS_V}">
 </head>
 <body>
@@ -245,7 +255,7 @@ def hub():
         <p class="kicker">Student For Christ</p>
         <h1>영역운동</h1>
         <p class="lead">삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동</p>
-        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="what/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기 ↓</a></div>
+        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="what/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기{ARD}</a></div>
       </div>
       <img class="hero-logo" src="assets/img/field-logo.png" alt="Student For Christ 영역운동 로고" width="414" height="420">
     </div>
@@ -263,7 +273,7 @@ def hub():
           <p class="area-title"><span class="area-name">{a['name']}영역</span><span class="area-code">{a['code']}</span></p>
           <p class="area-lead">{esc(a['lead'])}</p>
           <p class="area-people">{esc(a['leaders'])}</p>
-          <p class="area-more">{status} →</p>
+          <p class="area-more">{status}{ARR}</p>
         </div>
       </a>""")
     o.append("""    </div>
@@ -378,7 +388,7 @@ def room(a):
     else:
         o.append('    <div class="empty reveal"><b>아직 기록이 없어요</b>모임이 끝나면 스케치가 이곳에 쌓여요.</div>')
     o.append("""  </section>
-  <p class="back"><a href="../">← 영역운동 홈으로</a></p>
+  <p class="back"><a href="../">{ARL}영역운동 홈으로</a></p>
   </div>
   </main>""")
     o.append(foot("../assets/"))
@@ -393,8 +403,8 @@ def article_head(p, a, pre):
     <div class="hero-inner">
       <div class="hero-text">
         <nav class="crumb" aria-label="상위 페이지"><a href="{pre}">영역운동</a><span aria-hidden="true">›</span><a href="{pre}{a['slug']}/">{a['name']}영역</a></nav>
-        <p class="kicker">{kind_label} · {esc(when)}</p>
         <h1>{esc(p['title'])}</h1>
+        <p class="post-meta-line">{kind_label} · {esc(when)}</p>
         <p class="lead">{esc(p['summary'])}</p>
       </div>
     </div>
@@ -404,21 +414,21 @@ def article_head(p, a, pre):
 def article_end(p, a, pre):
     return f"""  <footer class="post-end reveal">
     <div class="links"><button type="button" class="copy-link">링크 복사</button><a class="ig-link" href="{IG.format(a['ig'])}" rel="noopener">{IG_ICON}@{esc(a['ig'])}</a></div>
-    <p><a href="{pre}{a['slug']}/">← {a['name']}영역으로</a> · <a href="{pre}">영역운동 홈</a></p>
+    <p><a href="{pre}{a['slug']}/">{ARL}{a['name']}영역으로</a> · <a href="{pre}">영역운동 홈</a></p>
   </footer>"""
 
 
 def sketch_page(p):
     a = area_of(p["area"])
     pre = "../../"
-    o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/")]
+    og = SITE_URL + p["path"] + p["cover"] if p.get("cover") else (SITE_URL + p["thumb"] if p.get("thumb") else None)
+    o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/", og)]
     o.append(article_head(p, a, pre))
     o.append(f'  <main class="post-main" style="--c:{a["color"]}">')
     if p.get("cover"):
         o.append(f'  <figure class="post-cover reveal"><img src="{esc(p["cover"])}" alt=""></figure>')
     for i, c in enumerate(p.get("cards", []), 1):
         o.append(f"""  <section class="pcard reveal">
-    <span class="pcard-no">{i:02d}</span>
     {f'<h2>{esc(c["title"])}</h2>' if c.get("title") else ''}
     {c['html']}
   </section>""")
@@ -440,7 +450,8 @@ def sketch_page(p):
 def promo_page(p):
     a = area_of(p["area"])
     pre = "../../"
-    o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/")]
+    og = SITE_URL + p["path"] + p["poster"] if p.get("poster") else (SITE_URL + p["thumb"] if p.get("thumb") else None)
+    o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/", og)]
     o.append(article_head(p, a, pre))
     o.append(f'  <main class="post-main promo" style="--c:{a["color"]}">')
     if p.get("poster"):
@@ -451,7 +462,7 @@ def promo_page(p):
             rows.append(f"<div><dt>{label}</dt><dd>{esc(p[key])}</dd></div>")
     apply = ""
     if p.get("apply"):
-        apply = f'<a class="apply-btn" href="{esc(p["apply"])}" rel="noopener">신청하기 →</a>'
+        apply = f'<a class="apply-btn" href="{esc(p["apply"])}" rel="noopener">신청하기{ARR}</a>'
     o.append(f"""  <section class="pcard info reveal">
     <dl>{''.join(rows)}</dl>
     {apply}
@@ -478,7 +489,6 @@ def guide():
     <div class="hero-inner">
       <div class="hero-text">
         <nav class="crumb" aria-label="상위 페이지"><a href="../">영역운동</a></nav>
-        <p class="kicker">영역장 안내</p>
         <h1>홈페이지에 글 올리는 방법</h1>
         <p class="lead">양식을 채우고 사진을 끌어다 놓으면, 간사님 승인 뒤 몇 분 안에 페이지가 만들어져요.</p>
       </div>
@@ -494,10 +504,10 @@ def guide():
     <span class="pcard-no">01</span>
     <h2>양식을 골라요</h2>
     <div class="guide-btns">
-      <a class="apply-btn" href="{NEW}1-sketch.yml" rel="noopener">📸 모임 스케치 올리기</a>
-      <a class="apply-btn alt" href="{NEW}2-promo.yml" rel="noopener">📣 모임 홍보 올리기</a>
-      <a class="apply-btn ghosty" href="{NEW}3-greeting.yml" rel="noopener">✏️ 영역 소개·인사 바꾸기</a>
-      <a class="apply-btn deep" href="{NEW}4-about.yml" rel="noopener">📖 '영역운동자료' 글 올리기</a>
+      <a class="apply-btn" href="{NEW}1-sketch.yml" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h2.2l1.2-1.8h4.2l1.2 1.8h2.2v7h-11z"/><circle cx="8" cy="8.8" r="2.2"/></svg>모임 스케치 올리기</a>
+      <a class="apply-btn alt" href="{NEW}2-promo.yml" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.5v3h2l5 3v-9l-5 3zM12 6a2.5 2.5 0 0 1 0 4"/></svg>모임 홍보 올리기</a>
+      <a class="apply-btn ghosty" href="{NEW}3-greeting.yml" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z M9.5 4l2.5 2.5"/></svg>영역 소개·인사 바꾸기</a>
+      <a class="apply-btn deep" href="{NEW}4-about.yml" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5C6.5 3.4 4.5 3 2.5 3v9.5c2 0 4 .4 5.5 1.5 1.5-1.1 3.5-1.5 5.5-1.5V3c-2 0-4 .4-5.5 1.5zM8 4.5V14"/></svg>'영역운동자료' 글 올리기</a>
     </div>
     <ul>
       <li><strong>스케치</strong>: 이미 한 모임의 기록. 카드 여러 장으로 된 페이지가 돼요.</li>
@@ -550,7 +560,7 @@ def guide():
       <li>저장소 쓰기 권한이 있는 사람이 붙인 라벨만 처리돼요.</li>
     </ul>
   </details>
-  <footer class="post-end reveal"><p><a href="../">← 영역운동 홈</a> · <a href="https://github.com/sfc-movement/field/issues" rel="noopener">올라온 글 목록(이슈)</a></p></footer>
+  <footer class="post-end reveal"><p><a href="../">{ARL}영역운동 홈</a> · <a href="https://github.com/sfc-movement/field/issues" rel="noopener">올라온 글 목록(이슈)</a></p></footer>
   </main>""")
     o.append(foot("../assets/"))
     return "\n".join(o)
@@ -626,7 +636,7 @@ def about_index(cat=None):
         <span class="dtile-sum">{esc(a['summary'])}</span>
         {f'<span class="dtile-by">{esc(by)}</span>' if by else ''}
       </span>
-      <span class="dtile-go" aria-hidden="true">→</span>
+      <span class="dtile-go" aria-hidden="true">{ARR}</span>
     </a>""")
     o.append('  </main>')
     o.append(foot(pre + "assets/"))
@@ -653,7 +663,7 @@ def about_page(i):
       <p class="dcover-sum">{esc(a['summary'])}</p>
       {f'<p class="dcover-by">{esc(a["author_label"])}</p>' if a.get("author_label") else ''}
       {f'<ul class="dcover-chapters">{chips}</ul>' if chips else ''}
-      <p class="dcover-hint">아래로 넘겨 주세요 ↓</p>
+      <p class="dcover-hint">아래로 넘겨 주세요{ARD}</p>
     </header>""")
     cur, n = None, 0
     for c in a.get("cards", []):
@@ -674,8 +684,8 @@ def about_page(i):
         o.append(f'    <section class="dcard dprayer reveal"><h2>함께 기도해요</h2><ol>{li}</ol></section>')
     prev_ = ABOUT[i - 1] if i > 0 else None
     next_ = ABOUT[i + 1] if i + 1 < len(ABOUT) else None
-    nav = (f'<a href="{pre}{prev_["path"]}"><small>← 이전 글</small>{esc(prev_["title"])}</a>' if prev_ else "<span></span>") + \
-          (f'<a class="next" href="{pre}{next_["path"]}"><small>다음 글 →</small>{esc(next_["title"])}</a>' if next_ else "<span></span>")
+    nav = (f'<a href="{pre}{prev_["path"]}"><small>{ARL}이전 글</small>{esc(prev_["title"])}</a>' if prev_ else "<span></span>") + \
+          (f'<a class="next" href="{pre}{next_["path"]}"><small>다음 글{ARR}</small>{esc(next_["title"])}</a>' if next_ else "<span></span>")
     o.append(f"""    <footer class="dcard dend reveal">
       {f'<img class="dend-ph" src="{esc(a["author_photo"])}" alt="{esc(a.get("sign") or a.get("author_label") or "")}" width="96" height="96">' if a.get("author_photo") else ''}
       <p class="dend-sign">{esc(a.get('sign') or '함께 읽어 주셔서 고맙습니다.')}</p>

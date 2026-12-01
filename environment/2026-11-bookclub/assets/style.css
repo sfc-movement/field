@@ -395,10 +395,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* ════════ 포스터 반영: BOOK CLUB 테마 ════════ */
 .theme-bookclub {
-  --blue: #4c9dd4; --blue-deep: #2f7bb3; --green: #38824f; --sage: #647a65;
+  --blue: #286fa3; --blue-deep: #2f7bb3; --green: #2f7044; --sage: #647a65;
   --paper: #f3f7f4; --top: #f3f7f4; --card: #ffffff;
   --ink: #1e2f26; --ink-soft: #5a6d61; --line: #d9e4dc;
-  --accent: #38824f; --accent-soft: #e2f0e5;
+  --accent: #2f7044; --accent-soft: #e2f0e5;
   --g1: #5aa9de; --g2: #2f7bb3; --glow: rgba(47,123,179,.55);
   --sky: #ffffff;
   --hand: "Gaegu", "Paperlogy", sans-serif;
@@ -513,3 +513,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .crumb { position: relative; z-index: 2; display: flex; gap: 6px; align-items: center; justify-content: center; margin: -6px 0 16px; font: 700 13px var(--sans); color: rgba(255,255,255,.75); }
 .crumb a { color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 99px; background: rgba(255,255,255,.14); }
 .crumb a:hover { background: rgba(255,255,255,.26); }
+
+/* 대비 보강(점검): 하늘색 띠 위 버튼은 어둡게 겹쳐 흰 글씨를 또렷하게 */
+.band .week-tabs a { background: rgba(0,0,0,.16); }
+.band .week-tabs a:hover:not([aria-current]) { background: rgba(0,0,0,.26); }
+.crumb a { background: rgba(0,0,0,.18); }
+.crumb a:hover { background: rgba(0,0,0,.28); }
+.card-cover .cover-chapters li { background: rgba(0,0,0,.16); }

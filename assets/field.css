@@ -28,8 +28,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--heart); outlin
 /* ── 작은 인스타그램 버튼 ── */
 .ig-link { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px 0 9px; border-radius: 99px; text-decoration: none; font: 700 12.5px/1 var(--sans); color: var(--c, var(--navy)); background: #fff; border: 1px solid var(--line); white-space: nowrap; transition: background .2s, border-color .2s; }
 .ig-link:hover { border-color: var(--c, var(--navy)); }
-.ig-link.light { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
-.ig-link.light:hover { background: rgba(255,255,255,.24); border-color: #fff; }
+.ig-link.light { color: #fff; background: rgba(0,0,0,.16); border-color: rgba(255,255,255,.4); }
+.ig-link.light:hover { background: rgba(0,0,0,.26); border-color: #fff; }
 .ig { width: 13px; height: 13px; flex: none; }
 .ghost { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 99px; text-decoration: none; font: 700 12.5px/1 var(--sans); color: #fff; border: 1px solid rgba(255,255,255,.4); }
 .ghost:hover { background: rgba(255,255,255,.18); }
@@ -42,7 +42,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--heart); outlin
 .hero-inner { position: relative; max-width: var(--wrap); margin: 0 auto; }
 .kicker { font: 700 13px var(--sans); letter-spacing: .04em; color: rgba(255,255,255,.75); }
 .hero h1 { margin: 2px 0 0; font: 700 clamp(36px, 6vw, 60px)/1.1 var(--title); letter-spacing: -.02em; }
-.lead { margin-top: 12px; color: rgba(255,255,255,.9); font-size: 17px; line-height: 1.65; text-wrap: balance; }
+.lead { margin-top: 12px; color: #fff; font-size: 17px; line-height: 1.65; text-wrap: balance; }
 .crumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 700 12.5px var(--sans); color: rgba(255,255,255,.7); margin-bottom: 14px; }
 .crumb a { text-decoration: none; color: #fff; background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 99px; }
 .crumb a:hover { background: rgba(255,255,255,.26); }
@@ -103,9 +103,9 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 24px 80px; }
 /* 18개 영역 */
 .fields { display: grid; gap: 8px; }
 .fchip { display: flex; align-items: baseline; gap: 8px; padding: 10px 13px; border-radius: 12px; background: rgba(255,255,255,.65); border: 1px solid var(--line); font-size: 14.5px; color: var(--ink-soft); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fchip b { font: 700 11.5px var(--sans); color: #9aa0bd; }
+.fchip b { font: 700 11.5px var(--sans); color: #6b7193; }
 .fchip.on { background: var(--c); border-color: var(--c); color: #fff; font-weight: 700; }
-.fchip.on b { color: rgba(255,255,255,.8); }
+.fchip.on b { color: #fff; opacity: .95; }
 .fchip.on:hover { filter: brightness(1.08); }
 
 .join { border-radius: 22px; background: var(--navy); color: #fff; display: grid; gap: 10px; align-items: center; }
@@ -555,3 +555,13 @@ html { scroll-behavior: smooth; }
 .dtile-ph.mark { object-fit: contain; padding: 11px; background: #fff; border: 1px solid #e3e6f2; box-sizing: border-box; }
 @media (max-width: 560px) { .dtile-ph.mark { padding: 9px; } }
 .pcard .post-note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #f6f6fa; font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); }
+
+/* 점검 정리: 아이콘·글 정보·경로 표시 대비·작은 링크 */
+.ico { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+a .ico, button .ico, small .ico { margin: 0 .3em; }
+.apply-btn .ico { margin: 0 .45em 0 0; width: 1.1em; height: 1.1em; }
+.post-meta-line { margin-top: 10px; font: 700 14px var(--sans); color: rgba(255,255,255,.85); }
+.crumb a { background: rgba(0,0,0,.22); }
+.crumb a:hover { background: rgba(0,0,0,.32); }
+.crumb span { color: #fff; }
+.post-end p a, .back a, .colophon p a { display: inline-block; padding: 8px 4px; }
