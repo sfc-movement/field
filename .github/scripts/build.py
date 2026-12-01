@@ -458,7 +458,7 @@ def promo_page(p):
     if p.get("poster"):
         o.append(f'  <figure class="post-poster reveal"><img src="{esc(p["poster"])}" alt="{esc(p["title"])} 포스터"></figure>')
     rows = []
-    for label, key in (("일시", "when"), ("장소", "where"), ("문의", "contact")):
+    for label, key in (("일시", "when"), ("장소", "where"), ("입회비", "fee"), ("계좌", "account"), ("문의", "contact")):
         if p.get(key):
             rows.append(f"<div><dt>{label}</dt><dd>{esc(p[key])}</dd></div>")
     apply = ""
