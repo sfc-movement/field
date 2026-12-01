@@ -184,6 +184,7 @@ def head(title, desc, a, image=None):
   <meta name="theme-color" content="#323c81">
   <link rel="icon" href="{a}img/field-logo.png">
   <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
+  <link rel="stylesheet" href="{a}fonts/pretendard/pretendard.css">
   <link rel="stylesheet" href="{a}field.css?v={CSS_V}">
 </head>
 <body>

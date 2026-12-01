@@ -2,7 +2,7 @@
 
 - 주소: https://sfc-movement.github.io/field/ (GitHub Pages, `main` 브랜치 루트)
 - 관리 요청자: 대학청년사역부 최 간사님(총무). 호칭은 "간사님".
-- 디자인: 대학청년사역부 홈페이지(`cyam`)와 같은 상단 메뉴·글꼴(제목 GmarketSans, 본문 Paperlogy) 문법을 따른다.
+- 디자인: 대학청년사역부 홈페이지(`cyam`)와 같은 상단 메뉴·글꼴(페이지 큰 제목만 GmarketSans, 나머지 Pretendard Variable) 문법을 따른다.
 
 ## 파일 구조 — 자동 생성되는 .html 은 직접 고치지 않는다
 
@@ -29,7 +29,8 @@
 - 화살표는 이모지·유니코드 대신 `build.py`의 svg 아이콘(`ARR`·`ARL`·`ARD`)을 쓴다. 안내 버튼에도 이모지를 쓰지 않는다.
 - 영역 띠·강조색은 `_data/areas.json`의 영역색을 그대로 쓴다.
 - 게시물 공유 미리보기(og:image)는 cover → poster → thumb 순으로 고르고 `SITE_URL` 기준 절대주소로 넣는다.
-- 글꼴은 경량판이다. 새 글자가 다른 글꼴로 보이면 `python3 .github/scripts/subset_fonts.py`로 다시 만든다.
+- 글꼴: GmarketSans(경량판, 큰 제목용)와 Pretendard Variable(`assets/fonts/pretendard/`, 동적 서브셋 자체 호스팅). Paperlogy는 쓰지 않는다. GmarketSans에 새 글자가 빠지면 `python3 .github/scripts/subset_fonts.py`로 다시 만든다.
+- 타이포그래피: 대학청년사역부 홈페이지와 같은 체계. GmarketSans는 홈·영역 방·게시물·자료 표지의 큰 제목(h1)과 로고 글자에만, 나머지는 Pretendard. 굵기 본문 400 · 메뉴/라벨 500 · 카드 제목/버튼 600 · 섹션 제목 700(800~900 쓰지 않음). 본문 16px(모바일 15), 길게 읽는 글 17px(모바일 16), 섹션 제목 28px(모바일 22), 카드 제목 17~21px, 부가정보 13~15px. 본문 행간 1.7(읽는 글 1.8), 자간 -0.015em. 값은 field.css 맨 위 변수와 맨 아래 '타이포그래피 체계' 갈래에서 관리하고 새 요소도 그 갈래에 넣는다.
 - 색을 바꾼 뒤에는 밝은/다크 모드 모두 글자 대비(WCAG AA 4.5:1)를 확인한다. 현재 두 모드 모두 대비 오류 0건.
 
 ## 공동관리 (Claude + Antigravity)
