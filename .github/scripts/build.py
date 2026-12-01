@@ -193,15 +193,41 @@ def head(title, desc, a, image=None):
 
 
 def foot(a):
-    return f"""  <footer class="colophon">
-    <img src="{a}img/field-logo.png" alt="" aria-hidden="true">
-    <p><b>전국학생신앙운동 SFC · 영역협의체</b></p>
-    <a class="ig-big" href="{IG.format('sfc_yeongyeog')}" rel="noopener">
-      <span class="ig-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg></span>
-      <span class="ig-t"><b>영역운동 인스타그램</b><small>@sfc_yeongyeog</small></span>
-      <span class="ig-go">팔로우</span>
-    </a>
-    <p><a href="{a}../guide/">영역장 글쓰기 안내</a></p>
+    pre = (a[:-len("assets/")] or "./") if a.endswith("assets/") else a + "../"
+    area_links = "".join(f'<a href="{pre}{x["slug"]}/">{x["name"]}영역</a>' for x in AREAS)
+    cat_links = "".join(f'<a href="{pre}about/{path}/">{label}</a>' for _, path, label in CATS)
+    return f"""  <section class="chan" aria-label="영역운동 채널">
+    <div class="chan-in">
+      <h2>영역운동 채널</h2>
+      <div class="chan-list">
+        <a class="ch ch-cyam" href="https://sfc-movement.github.io/cyam/" target="_blank" rel="noopener">
+          <span class="ch-sym" aria-hidden="true">{SFC_LOGO}</span>
+          <span class="ch-t"><b>대학청년사역부</b><small>sfc-movement.github.io/cyam</small></span>
+        </a>
+        <a class="ch ch-ig" href="{IG.format('sfc_yeongyeog')}" target="_blank" rel="noopener">
+          <span class="ch-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg></span>
+          <span class="ch-t"><b>영역운동 인스타그램</b><small>@sfc_yeongyeog</small></span>
+        </a>
+        <a class="ch ch-guide" href="{pre}guide/">
+          <span class="ch-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-5.2L16.2 4.1l3.7 3.7L9.2 18.5zM14 6.3l3.7 3.7"/></svg></span>
+          <span class="ch-t"><b>영역장 글쓰기 안내</b><small>모임 홍보·스케치 올리기</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="{a}img/field-logo.png" alt="" width="44" height="45" aria-hidden="true">
+        <div><b>SFC 영역운동</b><small>전국학생신앙운동 영역협의체</small></div>
+      </div>
+      <div class="map">
+        <div><h4>영역운동</h4><a href="{pre}">영역운동 홈</a><a href="{pre}about/intro-lecture/">영역운동이란?</a><a href="{pre}guide/">글 올리는 방법</a><a href="https://sfc-movement.github.io/cyam/" target="_blank" rel="noopener">대학청년사역부</a></div>
+        <div><h4>영역운동자료</h4><a href="{pre}about/">전체 보기</a>{cat_links}</div>
+        <div><h4>소식과 기록</h4><a href="{pre}meetings/">모임안내</a><a href="{pre}sketches/">사역스케치</a></div>
+        <div><h4>영역협의체</h4>{area_links}</div>
+      </div>
+    </div>
   </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -254,10 +280,9 @@ def hub():
 {SHAPES}
     <div class="hero-inner">
       <div class="hero-text">
-        <p class="kicker">Student For Christ</p>
         <h1>영역운동</h1>
         <p class="lead">삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동</p>
-        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="what/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기{ARD}</a></div>
+        <div class="links">{ig_link('sfc_yeongyeog', 'ig-link light')}<a class="ghost" href="about/intro-lecture/">영역운동이란?</a><a class="ghost" href="about/">영역운동자료</a><a class="ghost" href="#declaration">선언문 읽기{ARD}</a></div>
       </div>
       <img class="hero-logo" src="assets/img/field-logo.png" alt="Student For Christ 영역운동 로고" width="414" height="420">
     </div>
@@ -396,7 +421,7 @@ def article_head(p, a, pre):
     kind_label = "모임 스케치" if p["kind"] == "스케치" else "모임 안내"
     when = p.get("when") if p["kind"] == "홍보" and p.get("when") else date_label(p["date"])
     feed = ("모임안내", f"{pre}meetings/") if p["kind"] == "홍보" else ("사역스케치", f"{pre}sketches/")
-    return sband([(f"{a['name']}영역", f"{pre}{a['slug']}/"), feed], p["title"], pre, lead=p["summary"], band=a["band"],
+    return sband([(f"{a['name']}영역", f"{pre}{a['slug']}/"), feed], p["title"], pre, band=a["band"],
                  extra=f'<p class="post-meta-line">{kind_label} · {esc(when)}</p>')
 
 
@@ -414,6 +439,8 @@ def sketch_page(p):
     o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/", og)]
     o.append(article_head(p, a, pre))
     o.append(f'  <main class="post-main" style="--c:{a["color"]}">')
+    if p.get("summary"):
+        o.append(f'  <p class="page-lead">{esc(p["summary"])}</p>')
     if p.get("cover"):
         o.append(f'  <figure class="post-cover reveal"><img src="{esc(p["cover"])}" alt=""></figure>')
     for i, c in enumerate(p.get("cards", []), 1):
@@ -443,6 +470,8 @@ def promo_page(p):
     o = [head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/", og)]
     o.append(article_head(p, a, pre))
     o.append(f'  <main class="post-main promo" style="--c:{a["color"]}">')
+    if p.get("summary"):
+        o.append(f'  <p class="page-lead">{esc(p["summary"])}</p>')
     if p.get("poster"):
         o.append(f'  <figure class="post-poster reveal"><img src="{esc(p["poster"])}" alt="{esc(p["title"])} 포스터"></figure>')
     rows = []
