@@ -571,7 +571,7 @@ html { scroll-behavior: smooth; }
 .ico { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 a .ico, button .ico, small .ico { margin: 0 .3em; }
 .apply-btn .ico { margin: 0 .45em 0 0; width: 1.1em; height: 1.1em; }
-.post-meta-line { margin-top: 10px; font: 700 14px var(--sans); color: rgba(255,255,255,.85); }
+.post-meta-line { margin-top: 10px; font: 700 14px var(--sans); color: rgba(255,255,255,.94); }
 .crumb a { background: rgba(0,0,0,.22); }
 .crumb a:hover { background: rgba(0,0,0,.32); }
 .crumb span { color: #fff; }
@@ -630,3 +630,48 @@ h1, h2, h3 { letter-spacing: var(--ls-head); }
   .tb-drawer summary, .tb-d-link { font-size: 16px; }
   .area-lead, .post-sum, .dtile-sum { font-size: 14px; }
 }
+
+/* ════ 레이아웃 맞춤 — 대학청년사역부 홈페이지와 같은 틀 ════
+   콘텐츠 폭 1200px, 좌우 여백 max(4vw,18px), 머리띠 76px(모바일 64px),
+   섹션 사이 64px, 섹션 제목 아래 24px. 두 사이트를 오가도 왼쪽 선과 머리띠 높이가 같게 맞춘다. */
+:root { --wrap: 1200px; --gut: max(4vw, 18px); --top-h: 76px; }
+
+/* 머리띠: [SFC 로고 | 영역운동 / SFC 영역협의체]  ·  메뉴는 오른쪽 끝 */
+.topbar-in { height: var(--top-h); padding: 0 var(--gut); gap: 24px; }
+.tb-brand { gap: 12px; }
+.tb-logo { display: block; width: 88px; color: var(--navy); }
+.tb-logo svg { display: block; width: 100%; height: auto; }
+.tb-brand-t { line-height: 1.25; border-left: 1px solid var(--line); padding-left: 12px; }
+.tb-brand-t b { display: block; font: 700 16px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.tb-brand-t small { display: block; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+.tb-nav { margin-left: auto; }
+html { scroll-padding-top: calc(var(--top-h) + 20px); }
+.dchapter { scroll-margin-top: calc(var(--top-h) + 20px); }
+
+/* 본문 틀 */
+main, .deck-list { padding-left: var(--gut); padding-right: var(--gut); }
+.section { margin-top: 64px; }
+.section-head { margin: 0 0 24px; }
+
+@media (min-width: 900px) {
+  .hero.hub, .hero.room, .hero.article { padding-left: 0; padding-right: 0; }
+  .hero.hub .hero-inner, .hero.room .hero-inner { max-width: var(--wrap); padding-left: var(--gut); padding-right: var(--gut); }
+  .hero.hub .hero-inner { grid-template-columns: minmax(0, 1fr) 260px; }
+  .hero.hub .hero-text { padding-left: 0; }
+  .hero.hub { padding-top: 56px; padding-bottom: 64px; }
+  .page-hero .hero-inner { max-width: var(--wrap); padding-left: var(--gut); padding-right: var(--gut); }
+}
+@media (max-width: 900px) {
+  :root { --top-h: 64px; }
+  .tb-drawer { inset: var(--top-h) 0 0; padding-left: var(--gut); padding-right: var(--gut); }
+  .tb-logo { width: 70px; }
+  .tb-brand-t small { display: none; }
+  .tb-brand-t b { font-size: 14.5px; }
+}
+@media (max-width: 640px) {
+  .section { margin-top: 48px; }
+  .section-head { margin-bottom: 18px; }
+}
+/* 게시물: 읽는 폭 680px을 그대로 유지(좌우 여백은 바깥에) */
+.post-main { max-width: calc(680px + 2 * var(--gut)); }
+@media (max-width: 899px) { .hero.article { padding-left: var(--gut); padding-right: var(--gut); } }

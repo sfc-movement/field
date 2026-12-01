@@ -14,6 +14,7 @@ import hashlib
 import html
 import json
 import os
+SFC_LOGO = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfc-logo.svg"), encoding="utf-8").read().strip()
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 IG = "https://www.instagram.com/{}/"
@@ -82,7 +83,7 @@ def topnav(root):
               'stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>')
     return f"""<header class="topbar" id="topbar">
   <div class="topbar-in">
-    <a class="tb-brand" href="{root}"><img src="{root}assets/img/field-logo.png" alt="" width="34" height="34"><span><b>SFC 영역운동</b><small>영역협의체</small></span></a>
+    <a class="tb-brand" href="{root}" aria-label="SFC 영역운동 홈"><span class="tb-logo" aria-hidden="true">{SFC_LOGO}</span><span class="tb-brand-t"><b>영역운동</b><small>SFC 영역협의체</small></span></a>
     <nav class="tb-nav" aria-label="주 메뉴">
       <ul class="tb-gnb">
         <li data-k="what"><a class="tb-t" href="{root}what/">영역운동이란?</a></li>
