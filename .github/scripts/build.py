@@ -32,6 +32,7 @@ AREAS = load("_data/areas.json")
 POSTS = sorted((load(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(ROOT, "_data/posts/*.json"))),
                key=lambda p: (p["date"], p.get("issue", 0)), reverse=True)
 CSS_V = hashlib.md5(open(os.path.join(ROOT, "assets/field.css"), "rb").read()).hexdigest()[:8]
+FB_V = hashlib.md5(open(os.path.join(ROOT, "assets/feedback.js"), "rb").read()).hexdigest()[:8]
 TODAY = dt.datetime.now(KST).date().isoformat()
 
 
@@ -249,7 +250,8 @@ def foot(a):
   }});
 }}
 </script>
-{NAV_JS}</body>
+{NAV_JS}<script src="{a}feedback.js?v={FB_V}" defer></script>
+</body>
 </html>
 """
 
