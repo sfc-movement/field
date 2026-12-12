@@ -1017,3 +1017,13 @@ main.cf + .chan { margin-top: 64px; }
   .cf-end { margin-top: 72px; } .cf-end .cf-in { padding-top: 64px; padding-bottom: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .cf-track, .cf-shot, .cf-tabs a::after { transition: none; } }
+/* 컨퍼런스 스케치: 강의 자료 내려받기 */
+.cf-files { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cf-file { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; height: 100%; padding: 24px 24px 22px; border-radius: 22px; background: var(--c-cream); color: var(--ink); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.cf-file:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(16,34,74,.12); }
+.cf-file-t b { display: block; font: var(--w-card) 19px/1.4 var(--sans); letter-spacing: -.02em; }
+.cf-file-t small { display: block; margin-top: 6px; font-size: var(--fs-meta); color: var(--ink-soft); }
+.cf-file-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px 9px 14px; border-radius: 999px 0 0 999px; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); background: var(--c1); color: #fff; font: var(--w-card) 14.5px var(--sans); }
+.cf-file-go .ico { width: 15px; height: 15px; }
+@media (max-width: 900px) { .cf-files { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .cf-files { margin-top: 24px; } .cf-file-t b { font-size: 17px; } }
