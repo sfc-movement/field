@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **승인되면** 'sfc-movement.github.io/field/about/'에 카드형 페이지로 올라가요. 고른 종류에 따라 **영역운동 선언문 / 기고문 / 영역운동 강의안** 메뉴에 카드로 들어가요.
+        **승인되면** 'sfc-movement.github.io/field/about/'에 카드형 페이지로 올라가요. 고른 종류에 따라 **기고문 / 영역운동 강의안** 메뉴에 카드로 들어가요. 선언문은 **영역운동이란?** 메뉴에 들어가요.
   - type: input
     id: title
     attributes:

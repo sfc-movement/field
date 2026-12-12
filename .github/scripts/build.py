@@ -223,7 +223,7 @@ def foot(a):
         <div><b>SFC 영역운동</b><small>전국학생신앙운동 영역협의체</small></div>
       </div>
       <div class="map">
-        <div><h4>영역운동</h4><a href="{pre}">영역운동 홈</a><a href="{pre}about/intro-lecture/">영역운동이란?</a><a href="{pre}guide/">글 올리는 방법</a><a href="https://sfc-movement.github.io/cyam/" target="_blank" rel="noopener">대학청년사역부</a></div>
+        <div><h4>영역운동</h4><a href="{pre}">영역운동 홈</a><a href="{pre}what/">영역운동이란?</a><a href="{pre}guide/">글 올리는 방법</a><a href="https://sfc-movement.github.io/cyam/" target="_blank" rel="noopener">대학청년사역부</a></div>
         <div><h4>영역운동자료</h4><a href="{pre}about/">전체 보기</a>{cat_links}</div>
         <div><h4>소식과 기록</h4><a href="{pre}meetings/">모임안내</a><a href="{pre}sketches/">사역스케치</a></div>
         <div><h4>영역협의체</h4>{area_links}</div>
@@ -559,7 +559,7 @@ def guide():
     <ul>
       <li><strong>스케치</strong>: 이미 한 모임의 기록. 카드 여러 장으로 된 페이지가 돼요.</li>
       <li><strong>홍보</strong>: 앞으로 있을 모임. 모임 날짜가 지나면 자동으로 '지나온 기록'으로 옮겨져요.</li>
-      <li><strong>영역운동자료</strong>: 영역운동 선언문·기고문·강의안. <code>#</code>으로 장을, <code>##</code>으로 카드를 나눠요.</li>
+      <li><strong>영역운동자료</strong>: 기고문·강의안(선언문은 '영역운동이란?' 메뉴에 올라가요). <code>#</code>으로 장을, <code>##</code>으로 카드를 나눠요.</li>
     </ul>
   </section>
   <section class="pcard reveal">
@@ -618,7 +618,10 @@ ABOUT = sorted((load(os.path.relpath(p, ROOT)) for p in glob.glob(os.path.join(R
                key=lambda x: (x.get("order", 999), x["date"], x.get("issue", 0)))
 
 # 메뉴(분류): 종류(kind) 값으로 나눈다. 옛 값 '자료'→선언문, '소개글'→기고문
-CATS = [("선언문", "manifesto", "영역운동 선언문"), ("기고문", "essays", "기고문"), ("강의안", "lectures", "영역운동 강의안")]
+# 영역운동 선언문은 '영역운동이란?'(what/) 메뉴로 옮겼다. 영역운동자료에는 기고문·강의안만 남는다.
+DECL = [a for a in ABOUT if a.get("kind") in ("선언문", "자료")]
+ABOUT = [a for a in ABOUT if a not in DECL]
+CATS = [("기고문", "essays", "기고문"), ("강의안", "lectures", "영역운동 강의안")]
 def cat_of(a):
     k = a.get("kind", "")
     return "선언문" if k in ("선언문", "자료") else "강의안" if k == "강의안" else "기고문"
@@ -654,38 +657,46 @@ def about_index(cat=None):
     pre = "../" if cat is None else "../../"
     label = "영역운동자료" if cat is None else cat_info(cat)[2]
     items = [a for a in ABOUT if cat is None or cat_of(a) == cat]
-    o = [head(f"{label} · SFC 영역운동", "영역운동 선언문과 기고문, 강의안", pre + "assets/")]
+    o = [head(f"{label} · SFC 영역운동", "영역운동 기고문과 강의안", pre + "assets/")]
     o.append(about_band(None, pre, cat))
     o.append('  <main class="deck-list">')
     if cat:
         o.append(f'    <h1 class="deck-list-title">{esc(label)}</h1>')
     else:
-        o.append('    <p class="page-lead">영역운동 선언문과 기고문, 강의안을 모았어요</p>')
+        o.append('    <p class="page-lead">영역운동 기고문과 강의안을 모았어요</p>')
     if not items:
         o.append(f'    <div class="empty"><b>아직 올라온 {esc(label if cat else "글")}이 없어요</b><span>곧 채워질 거예요.</span></div>')
-    for i, a in enumerate(items, 1):
-        n = sum(1 for c in a.get("cards", []))
-        by = a.get("author_label") or a.get("sign") or ""
-        o.append(f"""    <a class="dtile reveal" href="{pre}{a['path']}">
-      {f'<img class="dtile-ph" src="{pre}{a["path"]}{esc(a["author_photo"])}" alt="" width="64" height="64" loading="lazy">' if a.get("author_photo") else f'<img class="dtile-ph mark" src="{pre}assets/img/field-logo.png" alt="" width="64" height="64" loading="lazy">'}
-      <span class="dtile-body">
-        <span class="dtile-meta"><span class="chip">{esc(cat_info(cat_of(a))[2])}</span>{f'<span class="dtile-venue">{esc(a["venue"])} 기고</span>' if a.get("venue") else ''}<span>카드 {n}장</span></span>
-        <span class="dtile-title">{esc(a['title'])}</span>
-        <span class="dtile-sum">{esc(a['summary'])}</span>
-        {f'<span class="dtile-by">{esc(by)}</span>' if by else ''}
-      </span>
-      <span class="dtile-go" aria-hidden="true">{ARR}</span>
-    </a>""")
+    for a in items:
+        o.append(dtile(a, pre))
     o.append('  </main>')
     o.append(foot(pre + "assets/"))
     return "\n".join(o).replace("</body>", DECK_JS + "</body>")
 
 
-def about_page(i):
-    a = ABOUT[i]
+def dtile(a, pre, chip=None):
+    n = sum(1 for c in a.get("cards", []))
+    by = a.get("author_label") or a.get("sign") or ""
+    return f"""    <a class="dtile reveal" href="{pre}{a['path']}">
+      {f'<img class="dtile-ph" src="{pre}{a["path"]}{esc(a["author_photo"])}" alt="" width="64" height="64" loading="lazy">' if a.get("author_photo") else f'<img class="dtile-ph mark" src="{pre}assets/img/field-logo.png" alt="" width="64" height="64" loading="lazy">'}
+      <span class="dtile-body">
+        <span class="dtile-meta"><span class="chip">{esc(chip or cat_info(cat_of(a))[2])}</span>{f'<span class="dtile-venue">{esc(a["venue"])} 기고</span>' if a.get("venue") else ''}<span>카드 {n}장</span></span>
+        <span class="dtile-title">{esc(a['title'])}</span>
+        <span class="dtile-sum">{esc(a['summary'])}</span>
+        {f'<span class="dtile-by">{esc(by)}</span>' if by else ''}
+      </span>
+      <span class="dtile-go" aria-hidden="true">{ARR}</span>
+    </a>"""
+
+
+def about_page(i, decl=False):
+    group = DECL if decl else ABOUT
+    a = group[i]
     pre = "../../"
-    cat_key = cat_of(a)
-    _, cat_path, cat_label = cat_info(cat_key)
+    if decl:
+        cat_key, cat_path, cat_label = "선언문", None, "영역운동 선언문"
+    else:
+        cat_key = cat_of(a)
+        _, cat_path, cat_label = cat_info(cat_key)
     n_cards = len(a.get("cards", []))
     by_parts = []
     if a.get("venue"):
@@ -694,9 +705,14 @@ def about_page(i):
         by_parts.append(a["author_label"])
     by_parts.append(f"카드 {n_cards}장")
     rby = f'<p class="rby"><span class="piece">{esc(cat_label)}</span>{esc(" · ".join(by_parts))}</p>'
-    tabs = [("전체", f"{pre}about/", False)] + [(label, f"{pre}about/{path}/", c == cat_key) for c, path, label in CATS]
-    crumbs = [("영역운동자료", f"{pre}about/"), (cat_label, f"{pre}about/{cat_path}/")]
-    o = [head(f"{a['title']} · 영역운동자료", a["summary"], pre + "assets/")]
+    if decl:
+        tabs = None
+        crumbs = [("영역운동이란?", f"{pre}what/"), (cat_label, f"{pre}what/#declarations")]
+        o = [head(f"{a['title']} · 영역운동이란?", a["summary"], pre + "assets/")]
+    else:
+        tabs = [("전체", f"{pre}about/", False)] + [(label, f"{pre}about/{path}/", c == cat_key) for c, path, label in CATS]
+        crumbs = [("영역운동자료", f"{pre}about/"), (cat_label, f"{pre}about/{cat_path}/")]
+        o = [head(f"{a['title']} · 영역운동자료", a["summary"], pre + "assets/")]
     o.append(sband(crumbs, a["title"], pre, tabs=tabs, extra=rby, label="자료 분류"))
     chapters = []
     for c in a.get("cards", []):
@@ -730,14 +746,14 @@ def about_page(i):
     if a.get("prayer"):
         li = "".join(f"<li>{esc(q)}</li>" for q in a["prayer"])
         o.append(f'    <section class="dcard dprayer reveal"><h2>함께 기도해요</h2><ol>{li}</ol></section>')
-    prev_ = ABOUT[i - 1] if i > 0 else None
-    next_ = ABOUT[i + 1] if i + 1 < len(ABOUT) else None
+    prev_ = group[i - 1] if i > 0 else None
+    next_ = group[i + 1] if i + 1 < len(group) else None
     nav = (f'<a href="{pre}{prev_["path"]}"><small>{ARL}이전 글</small>{esc(prev_["title"])}</a>' if prev_ else "<span></span>") + \
           (f'<a class="next" href="{pre}{next_["path"]}"><small>다음 글{ARR}</small>{esc(next_["title"])}</a>' if next_ else "<span></span>")
     o.append(f"""    <footer class="dcard dend reveal">
       {f'<img class="dend-ph" src="{esc(a["author_photo"])}" alt="{esc(a.get("sign") or a.get("author_label") or "")}" width="96" height="96">' if a.get("author_photo") else ''}
       <p class="dend-sign">{esc(a.get('sign') or '함께 읽어 주셔서 고맙습니다.')}</p>
-      <div class="links"><button type="button" class="copy-link">링크 복사</button><a class="ig-link" href="{pre}about/">전체 글 보기</a></div>
+      <div class="links"><button type="button" class="copy-link">링크 복사</button><a class="ig-link" href="{pre}{'what/' if decl else 'about/'}">{'선언문 모두 보기' if decl else '전체 글 보기'}</a></div>
       {f'<nav class="dend-nav">{nav}</nav>' if (prev_ or next_) else ''}
     </footer>
   </main>""")
@@ -790,14 +806,14 @@ def what_page():
     lead = "삶의 모든 영역이 하나님의 주권 아래 있음을 고백하며, 삶으로 드러내는 운동"
     o = [head("영역운동이란? · SFC 영역운동", "영역운동을 소개합니다", pre + "assets/")]
     o.append(page_hero("영역운동이란?", pre))
-    o.append(f"""  <main>
-  <p class="page-lead">{esc(lead)}</p>
-  <section class="section">
-    <div class="empty prep"><b>내용은 준비중입니다</b>영역운동을 소개하는 글을 곧 올릴게요.</div>
-  </section>
+    tiles = "\n".join(dtile(a, pre, "영역운동 선언문") for a in DECL)
+    o.append(f"""  <main class="deck-list">
+    <p class="page-lead">{esc(lead)}</p>
+    <h2 class="deck-list-title" id="declarations">영역운동 선언문</h2>
+{tiles}
   </main>""")
     o.append(foot(pre + "assets/"))
-    return "\n".join(o)
+    return "\n".join(o).replace("</body>", DECK_JS + "</body>")
 
 
 def feed_page(kind):
@@ -853,6 +869,11 @@ def main():
         write(f"about/{path}/index.html", about_index(c))
     for i, a in enumerate(ABOUT):
         write(a["path"] + "index.html", about_page(i))
+    for i, a in enumerate(DECL):
+        write(a["path"] + "index.html", about_page(i, decl=True))
+        if a["path"].startswith("what/"):  # 옛 주소(about/…) 살려 두기
+            write(f"about/{a['slug']}/index.html", REDIRECT.format(to=f"../../{a['path']}"))
+    write("about/manifesto/index.html", REDIRECT.format(to="../../what/#declarations"))
     for a in AREAS:
         write(f"{a['slug']}/index.html", room(a))
     for p in POSTS:

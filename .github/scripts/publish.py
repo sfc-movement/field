@@ -308,14 +308,15 @@ def publish_about(issue):
     f = parse_form(issue["body"])
     title = f.get("제목", "").strip() or issue["title"]
     slug = f"n{issue['number']}"
-    rel = f"about/{slug}/"
+    kind = f.get("종류", "").strip() or "기고문"
+    rel = f"what/{slug}/" if kind in ("선언문", "자료") else f"about/{slug}/"  # 선언문은 '영역운동이란?' 메뉴로
     remove_post(issue["number"])
     post_dir = os.path.join(ROOT, rel)
     os.makedirs(post_dir, exist_ok=True)
     images = Images(post_dir)
     cover = images.all_in(f.get("표지 사진", ""))
     art = {"slug": slug, "path": rel, "order": 100 + issue["number"],
-           "kind": f.get("종류", "").strip() or "기고문",
+           "kind": kind,
            "tab": f.get("탭 이름", "").strip() or title[:10],
            "title": title, "summary": f.get("한 줄 요약", "").strip() or title,
            "venue": (f.get("기고처", "").strip() if f.get("기고처", "").strip() not in ("", "_No response_") else None),
