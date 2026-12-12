@@ -879,3 +879,141 @@ main:not(.deck-list):not(.post-main) > .page-lead + .section { margin-top: 28px;
   .fb-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fb-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ════ 대회·컨퍼런스 스케치(conf-*) — 대학청년사역부 conf-53(「우리가 사랑하자」)과 같은 문법 ════
+   흰 바탕 · 사진 표지 · 따라오는 탭 · 묶음마다 [왼쪽 큰 제목 | 오른쪽 설명] + 매번 다른 블록 · 마무리 띠.
+   게시물 데이터에 "layout": "conf" 를 두고 본문은 _data/posts/<slug>.html 에 쓴다(build.py가 머리띠·바닥글을 붙인다).
+   색은 그 모임 포스터에서 .cf 변수로 받는다. GmarketSans는 h1에만, 나머지 큰 글자는 Pretendard 700. */
+main.cf { max-width: none; padding: 0; background: var(--card);
+  --c1: #33476a; --c2: #5b7db4; --c3: #9fcfc0; --c-cream: #f6f2e8; --soft: #eef0f6;
+  --c1-t: #2b3d5e; --c2-t: #3d5f96; }
+.cf-in { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+.cf-hero-ph { position: relative; color: #fff; overflow: hidden; min-height: min(78vh, 720px); display: flex; align-items: flex-end; }
+.cf-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.cf-hero-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,18,36,.9) 0%, rgba(12,18,36,.55) 40%, rgba(12,18,36,.12) 72%), linear-gradient(90deg, rgba(12,18,36,.45) 0%, rgba(12,18,36,0) 55%); }
+.cf-hero-ph .cf-in { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 56px; }
+.cf-crumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: var(--w-menu) 13px var(--sans); color: rgba(255,255,255,.8); }
+.cf-crumb a { padding: 4px 11px; border-radius: 99px; background: rgba(255,255,255,.16); color: #fff; text-decoration: none; }
+.cf-hero-ph h1 { margin: 24px 0 0; font: 700 clamp(48px, 8vw, 104px)/1.08 var(--display); letter-spacing: -.035em; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.cf-hero-ph h1 .c-a { color: #fff; } .cf-hero-ph h1 .c-b { color: var(--c3); }
+.cf-meta { margin: 18px 0 0; font: var(--w-menu) clamp(15px, 1.4vw, 18px)/1.6 var(--sans); color: rgba(255,255,255,.9); }
+.cf-btns { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cf-btn { --c: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px 12px 18px; border-radius: 999px 0 0 999px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--c)) 100%, 0 100%); font: var(--w-card) 15px var(--sans); text-decoration: none; background: #fff; color: var(--ink); }
+.cf-btn.ghost2 { background: rgba(255,255,255,.16); color: #fff; }
+.cf-btn .ico { width: 15px; height: 15px; }
+.cf-tabs { position: sticky; top: var(--top-h); z-index: 40; background: var(--card); border-bottom: 1px solid var(--line); }
+.cf-tabs .cf-in { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.cf-tabs a { position: relative; flex: none; padding: 16px 0 14px; font: var(--w-menu) 16px var(--sans); color: var(--ink-soft); text-decoration: none; }
+.cf-tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform .25s var(--ease); }
+.cf-tabs a:hover, .cf-tabs a[aria-current] { color: var(--ink); }
+.cf-tabs a[aria-current] { font-weight: var(--w-card); } .cf-tabs a[aria-current]::after { transform: none; }
+html:has(main.cf) { scroll-padding-top: calc(var(--top-h) + 72px); }
+.cf-sec { padding-top: 96px; }
+.cf-sec + .cf-sec > .cf-in > .cf-head { border-top: 1px solid var(--line); padding-top: 72px; }
+.cf-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 64px; align-items: start; }
+.cf-head h2 { margin: 0; font: var(--w-sec) clamp(26px, 2.7vw, 36px)/1.35 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
+.cf-p p { margin: 0; font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink-soft); max-width: 36em; text-wrap: pretty; }
+.cf-p p + p { margin-top: 12px; }
+/* 개요: 포스터 + 시간표 */
+.cf-over { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.cf-poster { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 44px rgba(16,34,74,.14); }
+.cf-poster img { display: block; width: 100%; height: auto; }
+.cf-plan { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.cf-plan caption { text-align: left; font: var(--w-card) 18px var(--sans); padding-bottom: 14px; }
+.cf-plan thead th { font: var(--w-menu) 13.5px var(--sans); color: var(--ink-soft); text-align: left; padding: 0 12px 10px 0; border-bottom: 1px solid var(--ink); }
+.cf-plan tbody th { font: var(--w-card) 15.5px var(--sans); text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cf-plan td, .cf-plan tbody th { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.cf-plan td { color: var(--ink-soft); }
+.cf-plan td.k { color: var(--ink); font-weight: var(--w-card); }
+.cf-plan tr.day th { padding-top: 26px; font: var(--w-card) 14px var(--sans); color: var(--c2-t); border-bottom-color: var(--ink); }
+.cf-plan-note { margin: 14px 0 0; font-size: var(--fs-sub); color: var(--ink-soft); }
+/* 주제: 성구 판 + 세 갈래 */
+.cf-verse { position: relative; overflow: hidden; margin: 48px 0 0; padding: 56px clamp(28px, 5vw, 72px); border-radius: 28px; background: linear-gradient(120deg, #2b3d5e 0%, #3f5d8f 55%, #5b8aa8 100%); color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), calc(100% - 64px) 100%, 0 100%); }
+.cf-verse p { margin: 0; font: 700 clamp(22px, 2.5vw, 34px)/1.6 var(--sans); letter-spacing: -.02em; word-break: keep-all; max-width: min(24em, 82%); }
+.cf-verse cite { display: inline-block; margin-top: 22px; padding: 6px 18px 6px 14px; border-radius: 999px 0 0 999px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); background: var(--c3); color: #17322b; font: var(--w-card) 15px var(--sans); font-style: normal; }
+.cf-three { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cf-three article { border-radius: 24px; padding: 28px 26px 30px; }
+.cf-three h3 { margin: 0; font: 700 30px/1.15 var(--sans); letter-spacing: -.03em; }
+.cf-three p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.7; }
+.t-a { background: var(--c1); color: #fff; } .t-b { background: var(--c-cream); color: var(--ink); } .t-c { background: var(--c3); color: #17322b; }
+.cf-band { margin: 96px 0 0; height: clamp(320px, 46vw, 640px); }
+.cf-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 강의: 줄 목록 + 강의별 묶음 */
+.cf-eve { margin: 48px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.cf-eve li { display: grid; grid-template-columns: 8em minmax(0, 11rem) minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.ev-d { font: var(--w-menu) 15px var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cf-eve b { font: 700 clamp(28px, 3vw, 40px)/1.1 var(--sans); letter-spacing: -.03em; }
+.cf-eve .c-a { color: var(--c1-t); } .cf-eve .c-b { color: var(--c2-t); } .cf-eve .c-c { color: #2f6b5c; }
+.cf-eve p { margin: 0; font-size: var(--fs-read); line-height: 1.6; }
+.ev-s { font: var(--w-menu) 15px var(--sans); color: var(--ink-soft); white-space: nowrap; }
+.cf-lec { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 64px; align-items: start; }
+.cf-lec + .cf-lec { padding-top: 56px; border-top: 1px dashed var(--line); margin-top: 56px; }
+.cf-lec h3 { margin: 0; font: var(--w-sec) clamp(22px, 2.2vw, 28px)/1.35 var(--sans); letter-spacing: -.02em; }
+.cf-lec .lec-by { margin: 8px 0 0; font: var(--w-menu) 15px var(--sans); color: var(--ink-soft); }
+.cf-lec .lec-key { margin: 22px 0 0; padding: 18px 0 0; border-top: 2px solid var(--c1); font: 700 19px/1.6 var(--sans); color: var(--c1-t); letter-spacing: -.02em; word-break: keep-all; }
+.cf-lec .cf-p ul { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); max-width: 36em; }
+.cf-lec .cf-p li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+.cf-lec .cf-p li b { color: var(--ink); font-weight: var(--w-card); margin-right: 6px; }
+.cf-lec .cf-p ul + p { margin-top: 16px; }
+.cf-pics { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+.cf-pics figure { margin: 0; border-radius: 22px; overflow: hidden; height: clamp(260px, 30vw, 440px); }
+.cf-pics img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 나눔과 기도 */
+.cf-share { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; align-items: start; }
+.cf-share h3 { margin: 0; font: var(--w-card) 21px var(--sans); }
+.cf-qs { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.cf-qs li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-read); line-height: 1.6; }
+.cf-pray { border-radius: 24px; padding: 28px 26px 30px; background: var(--c-cream); }
+.cf-pray p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.cf-pray figure { margin: 20px 0 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; }
+.cf-pray img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 현장 사진 넘김 */
+.cf-car { margin-top: 48px; overflow: hidden; }
+.cf-track { display: flex; align-items: center; gap: 20px; transition: transform .6s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.cf-shot { flex: 0 0 min(64vw, 880px); margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; opacity: .4; transform: scale(.86); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+.cf-shot.on { opacity: 1; transform: none; cursor: default; }
+.cf-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cf-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+.cf-ctrl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.cf-ctrl button:hover { border-color: var(--ink); }
+.cf-ctrl svg { width: 16px; height: 16px; }
+.cf-count { min-width: 4em; text-align: center; font: var(--w-menu) 14px var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+/* 마무리 띠 */
+.cf-end { margin-top: 112px; background: linear-gradient(180deg, #e9eef7 0%, var(--c-cream) 55%, #dcefe8 100%); color: #1a2744; }
+.cf-end .cf-in { padding-top: 96px; padding-bottom: 96px; text-align: center; }
+.cf-end-v { margin: 0; font: 700 clamp(28px, 3.8vw, 48px)/1.4 var(--sans); letter-spacing: -.025em; word-break: keep-all; }
+.cf-end-v .c-a { color: var(--c1-t); } .cf-end-v .c-b { color: var(--c2-t); }
+.cf-end-r { margin: 14px 0 0; font: var(--w-menu) 16px var(--sans); color: #3f4d6b; }
+.cf-end .cf-btns { justify-content: center; margin-top: 32px; }
+.cf-end .cf-btn { background: var(--c1); color: #fff; } .cf-end .cf-btn.ghost2 { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.cf-note { padding-top: 32px; padding-bottom: 8px; }
+.cf-note p { margin: 0; padding: 18px 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 14px; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
+.cf-note b { display: block; margin-bottom: 4px; color: var(--ink); }
+main.cf + .chan { margin-top: 64px; }
+@media (max-width: 900px) {
+  .cf-hero-ph { min-height: 600px; } .cf-hero-ph .cf-in { padding-bottom: 40px; }
+  .cf-head, .cf-over, .cf-lec, .cf-share { grid-template-columns: minmax(0, 1fr); }
+  .cf-poster { max-width: 420px; }
+  .cf-three, .cf-pics { grid-template-columns: minmax(0, 1fr); }
+  .cf-eve li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+  .cf-eve .ev-d, .cf-eve p { grid-column: 1 / -1; }
+  .cf-eve b { grid-row: 2; } .cf-eve .ev-s { grid-row: 2; grid-column: 2; }
+  .cf-shot { flex-basis: 82vw; }
+  .cf-band { margin-top: 64px; }
+}
+@media (max-width: 640px) {
+  .cf-hero-ph h1 { margin-top: 18px; font-size: clamp(42px, 13vw, 60px); }
+  .cf-tabs .cf-in { gap: 22px; } .cf-tabs a { font-size: 15px; padding: 14px 0 12px; }
+  .cf-sec { padding-top: 56px; } .cf-sec + .cf-sec > .cf-in > .cf-head { padding-top: 48px; }
+  .cf-head h2 { font-size: 22px; }
+  .cf-p p, .cf-qs li { font-size: 16px; }
+  .cf-over, .cf-eve, .cf-verse, .cf-share, .cf-car { margin-top: 28px; }
+  .cf-lec { margin-top: 40px; } .cf-lec + .cf-lec { margin-top: 40px; padding-top: 40px; }
+  .cf-plan { font-size: 14px; } .cf-plan td, .cf-plan tbody th { padding: 12px 8px 12px 0; }
+  .cf-verse { padding: 34px 24px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+  .cf-verse p { max-width: none; }
+  .cf-pics { margin-top: 40px; } .cf-pics figure { height: auto; aspect-ratio: 4/3; }
+  .cf-end { margin-top: 72px; } .cf-end .cf-in { padding-top: 64px; padding-bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .cf-track, .cf-shot, .cf-tabs a::after { transition: none; } }

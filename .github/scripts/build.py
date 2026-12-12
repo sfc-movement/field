@@ -434,7 +434,40 @@ def article_end(p, a, pre):
   </footer>"""
 
 
+CONF_JS = """<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.cf-tabs a')];
+  const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
+    tabs.forEach(a => a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }),
+    { rootMargin: '-35% 0px -60% 0px' });
+  tabs.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
+})();
+(() => {
+  const tr = document.getElementById('cftrack'); if (!tr) return;
+  const ss = [...tr.children], cnt = document.getElementById('cfcount'); let i = 0;
+  const go = n => { i = (n + ss.length) % ss.length; ss.forEach((s, k) => s.classList.toggle('on', k === i));
+    const s = ss[i]; tr.style.transform = `translateX(${tr.parentNode.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2)}px)`;
+    cnt.textContent = `${i + 1} / ${ss.length}`; };
+  document.getElementById('cfprev').onclick = () => go(i - 1); document.getElementById('cfnext').onclick = () => go(i + 1);
+  ss.forEach((s, k) => s.onclick = () => go(k)); addEventListener('resize', () => go(i)); go(0);
+})();
+</script>"""
+
+
+def conf_page(p):
+    """대회·컨퍼런스 스케치: 본문은 _data/posts/<slug>.html 에 손으로 쓰고, 머리띠·바닥글만 여기서 붙인다."""
+    a = area_of(p["area"])
+    pre = "../../"
+    og = SITE_URL + p["path"] + p["cover"] if p.get("cover") else (SITE_URL + p["thumb"] if p.get("thumb") else None)
+    body = open(os.path.join(ROOT, "_data/posts", p["slug"] + ".html"), encoding="utf-8").read()
+    body = body.replace("{ARR}", ARR).replace("{ARL}", ARL).replace("{IG_ICON}", IG_ICON)
+    return "\n".join([head(f"{p['title']} · {a['name']}영역", p["summary"], pre + "assets/", og),
+                      f'<main id="main" class="cf">\n{body}\n</main>', CONF_JS, foot(pre + "assets/")])
+
+
 def sketch_page(p):
+    if p.get("layout") == "conf":
+        return conf_page(p)
     a = area_of(p["area"])
     pre = "../../"
     og = SITE_URL + p["path"] + p["cover"] if p.get("cover") else (SITE_URL + p["thumb"] if p.get("thumb") else None)
