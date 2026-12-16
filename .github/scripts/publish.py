@@ -145,6 +145,11 @@ def inline(t):
     return t
 
 
+# 영역장들이 손으로 붙이는 머리 기호도 목록으로 읽는다: '- ' '* ' 와 • ⌗ · ▪ ◦ ‣ ● ○ ■ □ ▶ ✓ ✔ / 번호는 '1.' '1)' 와 ①~⑳
+BULLET_RE = r"^(?:[-*]\s+|[•⌗·▪◦‣●○■□▶✓✔]\s*)(.*)"
+NUM_RE = r"^(?:\d+[.)]\s+|[\u2460-\u2473]\s*)(.*)"
+
+
 def blocks_to_html(text, images):
     """빈 줄로 문단을 나누고, '- ' 목록, '1. ' 번호 목록, '> ' 인용, 사진을 처리한다."""
     out_, para, lst, ltype = [], [], [], None
@@ -174,8 +179,8 @@ def blocks_to_html(text, images):
         if not line:
             flush()
             continue
-        m_ul = re.match(r"^[-*•]\s+(.*)", line)
-        m_ol = re.match(r"^\d+[.)]\s+(.*)", line)
+        m_ul = re.match(BULLET_RE, line)
+        m_ol = re.match(NUM_RE, line)
         if line.startswith(">"):
             flush()
             out_.append(f"<blockquote><p>{inline(line.lstrip('> ').strip())}</p></blockquote>")
@@ -213,7 +218,7 @@ def split_cards(text, images):
 def lines(text):
     res = []
     for l in (text or "").split("\n"):
-        l = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", l).strip()
+        l = re.sub(r"^\s*(?:[-*•⌗·▪◦‣●○■□▶✓✔]|\d+[.)]|[\u2460-\u2473])\s*", "", l).strip()
         if l:
             res.append(l)
     return res
