@@ -226,6 +226,8 @@ def post_files_for(issue_no):
         if not os.path.isdir(d):
             continue
         for name in os.listdir(d):
+            if not name.endswith(".json"):  # 컨퍼런스 스케치 본문(<slug>.html) 등은 건너뛴다
+                continue
             p = json.load(open(os.path.join(d, name), encoding="utf-8"))
             if p.get("issue") == issue_no:
                 yield os.path.join(d, name), p
